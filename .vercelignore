@@ -1,0 +1,5 @@
+.env
+.env.example
+server.js
+README.md
+*.log
