@@ -4,9 +4,9 @@
   "private": true,
   "description": "Dashboard de scouting e governança SAF do Grêmio Novorizontino 2027 (PES 2021 + Gogosz Ultimate)",
   "scripts": {
-    "start": "node server.js"
+    "local": "node server.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "22.x"
   }
 }
