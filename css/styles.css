@@ -1350,6 +1350,83 @@ tr:hover td {
   to { transform: rotate(360deg); }
 }
 
+/* ===================== EXPLORADOR TRANSFERMARKT ===================== */
+.tm-explorer-box {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.07) 0%, rgba(19, 23, 29, 0.98) 45%, #13171d 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.tm-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tm-chip {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.tm-chip:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #7dd3fc;
+}
+
+.tm-filter-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.tm-club-list {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.tm-club-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.tm-club-card:hover {
+  border-color: #38bdf8;
+}
+
+.tm-results-meta {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
 /* ===================== RESPONSIVO ===================== */
 @media (max-width: 1120px) {
   .squad-layout, .saf-grid, .briefing-layout, .ai-result-card {

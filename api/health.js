@@ -11,6 +11,7 @@ module.exports = function handler(req, res) {
     hasApiKey: cfg.hasApiKey,
     model: cfg.model,
     useSearch: cfg.useSearch,
+    tmApiUrl: cfg.tmApiUrl,
     persistentDiskCache: false,
     platform: "vercel",
     cachedCount: 0

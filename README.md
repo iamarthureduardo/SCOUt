@@ -42,6 +42,7 @@ O projeto já está pronto para rodar na Vercel com **Static Frontend + Serverle
    - `GEMINI_API_KEY` = sua chave do Google AI Studio
    - `GEMINI_MODEL` = `gemini-3.5-flash-lite`
    - `GEMINI_USE_SEARCH` = `false`
+   - `TRANSFERMARKT_API_URL` = `https://transfermarkt-api.fly.dev` *(opcional — já é o padrão)*
 5. Clique em **Deploy**.
 
 #### Opção 2 — Via Terminal (`npx vercel`)

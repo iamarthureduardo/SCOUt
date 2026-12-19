@@ -72,6 +72,13 @@
     busy: false
   };
 
+  const tmState = {
+    mode: "club",
+    clubName: "",
+    clubs: [],
+    players: []
+  };
+
   function normName(str) {
     return String(str || "")
       .normalize("NFD")
@@ -436,6 +443,239 @@
       fbref: `https://www.google.com/search?q=site%3Afbref.com+${qName}`,
       youtube: `https://www.youtube.com/results?search_query=${encodeURIComponent(name + " highlights skills 2026")}`
     };
+  }
+
+  /* ===================== EXPLORADOR TRANSFERMARKT ===================== */
+  function isTmExpiringSoon(contractEnd) {
+    const c = normName(contractEnd);
+    if (!c) return false;
+    if (c.includes("livre") || c.includes("2026")) return true;
+    if (/2027[\s/-]*(0?[1-6])\b/.test(c)) return true;
+    if (/(jan|fev|feb|mar|abr|apr|mai|may|jun)[a-z]*[\s/-]*2027/.test(c)) return true;
+    return false;
+  }
+
+  async function searchTransfermarkt(query, mode) {
+    const panel = document.getElementById("tmResultsPanel");
+    const filterRow = document.getElementById("tmFilterRow");
+    const btn = document.getElementById("btnTmSearch");
+    const q = String(query || "").trim();
+    if (!q) return;
+
+    if (!window.location.protocol.startsWith("http") || !apiState.reachable) {
+      filterRow.style.display = "none";
+      panel.innerHTML = `<div class="ai-error-box"><strong>Servidor offline.</strong> Inicie <code>node server.js</code> localmente ou acesse o site na Vercel para consultar o Transfermarkt ao vivo.</div>`;
+      return;
+    }
+
+    btn.disabled = true;
+    tmState.mode = mode;
+    tmState.clubs = [];
+    tmState.players = [];
+    filterRow.style.display = "none";
+    panel.innerHTML = `<div class="ai-loading-bar" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;">
+      <div class="spinner-inline" style="border-top-color:#38bdf8;"></div>
+      <span>Buscando <strong>${escapeHtml(q)}</strong> no Transfermarkt (${mode === "player" ? "jogadores" : "clubes"})...</span>
+    </div>`;
+
+    try {
+      const res = await fetch(`/api/transfermarkt/search?mode=${encodeURIComponent(mode)}&q=${encodeURIComponent(q)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Falha ao consultar Transfermarkt.");
+
+      if (mode === "club") {
+        tmState.clubs = Array.isArray(data.results) ? data.results : [];
+        if (!tmState.clubs.length) {
+          panel.innerHTML = `<div class="empty-state" style="margin-top:12px;">Nenhum clube encontrado para "${escapeHtml(q)}".</div>`;
+        } else if (tmState.clubs.length === 1) {
+          await loadTransfermarktClub(tmState.clubs[0].id, tmState.clubs[0].name);
+        } else {
+          renderTransfermarktClubs();
+        }
+      } else {
+        tmState.clubName = `Busca: "${q}"`;
+        tmState.players = Array.isArray(data.results) ? data.results : [];
+        renderTransfermarktPlayers();
+      }
+    } catch (err) {
+      panel.innerHTML = `<div class="ai-error-box"><strong>Erro Transfermarkt:</strong> ${escapeHtml(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderTransfermarktClubs() {
+    const panel = document.getElementById("tmResultsPanel");
+    document.getElementById("tmFilterRow").style.display = "none";
+    panel.innerHTML = `
+      <div class="tm-results-meta">
+        <span><strong>${tmState.clubs.length}</strong> clube(s) encontrado(s). Clique para carregar o elenco completo:</span>
+      </div>
+      <div class="tm-club-list">
+        ${tmState.clubs.slice(0, 8).map((c) => `
+          <button type="button" class="tm-club-card" data-tm-club-id="${escapeHtml(c.id)}" data-tm-club-name="${escapeHtml(c.name)}">
+            <strong style="color:var(--text-main);font-size:13.5px;">${escapeHtml(c.name)}</strong>
+            <span style="font-size:11.5px;color:var(--text-secondary);">${escapeHtml(c.country || "Clube")}${c.marketValueBRL > 0 ? " • Elenco: " + fmt(c.marketValueBRL) : ""}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    panel.querySelectorAll("[data-tm-club-id]").forEach((btn) => {
+      btn.addEventListener("click", () => loadTransfermarktClub(btn.dataset.tmClubId, btn.dataset.tmClubName));
+    });
+  }
+
+  async function loadTransfermarktClub(clubId, clubName) {
+    const panel = document.getElementById("tmResultsPanel");
+    document.getElementById("tmFilterRow").style.display = "none";
+    panel.innerHTML = `<div class="ai-loading-bar" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;">
+      <div class="spinner-inline" style="border-top-color:#38bdf8;"></div>
+      <span>Carregando elenco completo de <strong>${escapeHtml(clubName)}</strong> no Transfermarkt...</span>
+    </div>`;
+
+    try {
+      const res = await fetch(`/api/transfermarkt/club?id=${encodeURIComponent(clubId)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Falha ao carregar elenco.");
+      tmState.clubName = data.clubName || clubName;
+      tmState.players = Array.isArray(data.players) ? data.players : [];
+      renderTransfermarktPlayers();
+    } catch (err) {
+      panel.innerHTML = `<div class="ai-error-box"><strong>Erro ao carregar elenco:</strong> ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderTransfermarktPlayers() {
+    const panel = document.getElementById("tmResultsPanel");
+    const filterRow = document.getElementById("tmFilterRow");
+    if (!tmState.players.length) {
+      filterRow.style.display = "none";
+      panel.innerHTML = `<div class="empty-state" style="margin-top:12px;">Nenhum jogador retornado pelo Transfermarkt.</div>`;
+      return;
+    }
+
+    filterRow.style.display = "grid";
+    const pos = document.getElementById("tmFilterPos").value;
+    const maxAge = document.getElementById("tmFilterMaxAge").value;
+    const maxVal = document.getElementById("tmFilterMaxVal").value;
+    const contract = document.getElementById("tmFilterContract").value;
+
+    const filtered = tmState.players.filter((p) => {
+      if (pos && p.pos !== pos) return false;
+      if (maxAge && (Number(p.age) || 99) > Number(maxAge)) return false;
+      if (maxVal && (Number(p.marketValueBRL) || 0) > Number(maxVal)) return false;
+      if (contract === "expiring" && !isTmExpiringSoon(p.contractEnd)) return false;
+      if (contract === "2027" && !String(p.contractEnd || "").includes("2027")) return false;
+      if (contract === "free" && p.dealType !== "Livre") return false;
+      return true;
+    });
+
+    panel.innerHTML = `
+      <div class="tm-results-meta">
+        <span><strong>${escapeHtml(tmState.clubName)}</strong> — mostrando <strong>${filtered.length}</strong> de ${tmState.players.length} jogador(es)</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseTmPanel">Limpar resultados</button>
+      </div>
+      ${filtered.length ? `
+        <div class="table-wrap" style="background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);">
+          <table>
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Jogador</th>
+                <th>Idade</th>
+                <th>Valor Mercado</th>
+                <th>Contrato</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((p, idx) => `
+                <tr>
+                  <td><span class="pos-tag ${posClass(p.pos)}">${escapeHtml(p.pos)}</span></td>
+                  <td>
+                    <strong>${escapeHtml(p.name)}</strong>
+                    <div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(p.club)} • ${escapeHtml(p.country)}${p.heightCm ? " • " + p.heightCm + "cm" : ""}</div>
+                  </td>
+                  <td>${p.age || "-"}</td>
+                  <td style="font-weight:700;color:${p.marketValueBRL > 0 ? "var(--gold)" : "var(--text-muted)"};">${p.marketValueBRL > 0 ? fmt(p.marketValueBRL) : "N/I"}</td>
+                  <td>${escapeHtml(p.contractEnd || "Sob consulta")}</td>
+                  <td><span class="badge ${p.dealType === "Livre" || p.dealType === "Pré-Contrato" ? "badge-green" : "badge-muted"}">${escapeHtml(p.dealType)}</span></td>
+                  <td style="white-space:nowrap;">
+                    <button type="button" class="btn btn-gold btn-sm" data-tm-ai-idx="${idx}">🤖 Dossiê + SAF</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-tm-add-idx="${idx}">+ Radar</button>
+                    ${p.tmUrl ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(p.tmUrl)}" target="_blank" rel="noopener" title="Abrir perfil no Transfermarkt">TM ↗</a>` : ""}
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div class="empty-state">Nenhum jogador desse elenco passou nos filtros atuais.</div>`}
+    `;
+
+    document.getElementById("btnCloseTmPanel").addEventListener("click", () => {
+      tmState.players = [];
+      tmState.clubs = [];
+      filterRow.style.display = "none";
+      panel.innerHTML = "";
+    });
+
+    panel.querySelectorAll("[data-tm-ai-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = filtered[Number(btn.dataset.tmAiIdx)];
+        if (!p) return;
+        document.getElementById("aiPlayerName").value = p.name;
+        document.getElementById("aiClubHint").value = p.club === "Sem Clube" ? "" : p.club;
+        document.getElementById("aiCustomFee").value = p.dealType === "Compra" ? (p.marketValueBRL || "") : "";
+        document.getElementById("aiCustomSalary").value = "";
+        runAiPlayerScout(p.name, p.club === "Sem Clube" ? "" : p.club, false, "", "");
+        document.getElementById("aiScoutForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    panel.querySelectorAll("[data-tm-add-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = filtered[Number(btn.dataset.tmAddIdx)];
+        if (!p) return;
+        const asking = p.dealType === "Compra" ? p.marketValueBRL : 0;
+        const target = {
+          id: `tg-tm-${p.tmId || Date.now()}`,
+          name: p.name,
+          club: p.club,
+          league: "Transfermarkt",
+          country: p.country || "Não informado",
+          market: normName(p.country).includes("brasil") ? "Brasil" : "Mercosul",
+          age: p.age || 25,
+          heightCm: p.heightCm || 180,
+          foot: p.foot || "Destro",
+          pos: p.pos,
+          secondaryPos: "",
+          role352: `Importado do Transfermarkt (${p.posRaw || p.pos})`,
+          dealType: p.dealType,
+          marketValueBRL: p.marketValueBRL || 0,
+          askingPriceBRL: asking,
+          estSalaryBRL: p.estSalaryBRL || 120000,
+          contractEnd: p.contractEnd || "Sob consulta",
+          tacticalFit: 80,
+          dna: { duelos: 78, transicao: 78, bolaAerea: 76, intensidade: 80 },
+          safStatus: (p.estSalaryBRL > 180000 || asking > 9500000) ? "Alerta Financeiro" : (asking === 0 ? "Oportunidade" : "Em Análise"),
+          scoutName: "Transfermarkt API",
+          summary2026: `Atleta importado diretamente do Transfermarkt (${p.club}${p.contractEnd ? ", contrato até " + p.contractEnd : ""}). Use 'Dossiê + SAF' para análise tática detalhada.`,
+          pros: ["Dados reais de clube, contrato e valor de mercado do Transfermarkt"],
+          cons: ["Salário é estimativa inicial — ajuste no Simulador SAF se necessário"],
+          pesTip: "Verifique overall e atributos defensivos no Gogosz Ultimate.",
+          sources: p.tmUrl ? [{ title: `Transfermarkt — ${p.name}`, url: p.tmUrl }] : [],
+          tmUrl: p.tmUrl || "",
+          fromApi: false
+        };
+        mergeTargetsIntoState([target]);
+        saveState();
+        updateHeader();
+        renderRadar();
+        showToast(`${p.name} adicionado ao Radar!`);
+      });
+    });
   }
 
   /* ===================== HEADER & BADGES ===================== */
@@ -1395,6 +1635,29 @@ Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing
         runAiPlayerScout(query, clubHint, false, customFee, customSalary);
       });
     }
+
+    // Explorador Transfermarkt
+    const tmForm = document.getElementById("tmSearchForm");
+    if (tmForm) {
+      tmForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("tmSearchQuery").value.trim();
+        const mode = document.getElementById("tmSearchMode").value;
+        searchTransfermarkt(q, mode);
+      });
+    }
+    document.querySelectorAll("[data-tm-quick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const clubName = btn.dataset.tmQuick;
+        document.getElementById("tmSearchMode").value = "club";
+        document.getElementById("tmSearchQuery").value = clubName;
+        searchTransfermarkt(clubName, "club");
+      });
+    });
+    ["tmFilterPos", "tmFilterMaxAge", "tmFilterMaxVal", "tmFilterContract"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", renderTransfermarktPlayers);
+    });
 
     // Filtros Radar
     ["fSearch", "fPos", "fMarket", "fDeal", "fStatus", "fMaxFee", "fMaxSalary", "fSort"].forEach((id) => {

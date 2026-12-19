@@ -154,6 +154,99 @@
             <div id="aiResultPanel"></div>
           </div>
 
+          <!-- EXPLORADOR TRANSFERMARKT (BUSCAR ELENCOS E FILTRAR JOGADORES REAIS) -->
+          <div class="tm-explorer-box">
+            <div class="ai-scout-head">
+              <div>
+                <div class="ai-scout-title" style="color:#7dd3fc;">📊 Explorador Transfermarkt — Filtrar Jogadores &amp; Elencos Reais</div>
+                <div class="ai-scout-sub">
+                  Busque qualquer clube (puxa o elenco inteiro real com valor de mercado e fim de contrato) ou jogador no Transfermarkt, filtre e envie com 1 clique para o <strong>Scout IA + SAF</strong>.
+                </div>
+              </div>
+              <span class="badge badge-blue">felipeall/transfermarkt-api</span>
+            </div>
+
+            <form id="tmSearchForm" class="ai-scout-grid">
+              <div class="filter-group">
+                <label class="filter-label" for="tmSearchMode">Modo de Busca</label>
+                <select class="select" id="tmSearchMode">
+                  <option value="club">Elenco de Clube</option>
+                  <option value="player">Buscar Jogador</option>
+                </select>
+              </div>
+              <div class="filter-group span-2">
+                <label class="filter-label" for="tmSearchQuery">Clube ou Jogador</label>
+                <input class="input" type="text" id="tmSearchQuery" placeholder="Ex: Juventude, CRB, Boca Juniors, Peñarol..." required />
+              </div>
+              <div class="filter-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-secondary" id="btnTmSearch" style="height:36px;border-color:rgba(56,189,248,0.45);color:#7dd3fc;">
+                  🔎 Buscar Transfermarkt
+                </button>
+              </div>
+            </form>
+
+            <div class="tm-quick-chips">
+              <span style="font-size:11px;color:var(--text-muted);font-weight:700;align-self:center;">Atalhos:</span>
+              <button type="button" class="tm-chip" data-tm-quick="Juventude">Juventude</button>
+              <button type="button" class="tm-chip" data-tm-quick="CRB">CRB</button>
+              <button type="button" class="tm-chip" data-tm-quick="Sport Recife">Sport</button>
+              <button type="button" class="tm-chip" data-tm-quick="Criciúma">Criciúma</button>
+              <button type="button" class="tm-chip" data-tm-quick="Vila Nova">Vila Nova</button>
+              <button type="button" class="tm-chip" data-tm-quick="Boca Juniors">Boca Juniors</button>
+              <button type="button" class="tm-chip" data-tm-quick="Peñarol">Peñarol</button>
+              <button type="button" class="tm-chip" data-tm-quick="Libertad">Libertad</button>
+            </div>
+
+            <div class="tm-filter-row" id="tmFilterRow" style="display:none;">
+              <div class="filter-group">
+                <label class="filter-label" for="tmFilterPos">Posição</label>
+                <select class="select" id="tmFilterPos">
+                  <option value="">Todas</option>
+                  <option value="GOL">GOL</option>
+                  <option value="ZAG">ZAG</option>
+                  <option value="AD">AD</option>
+                  <option value="AE">AE</option>
+                  <option value="VOL">VOL</option>
+                  <option value="MC">MC</option>
+                  <option value="MEI">MEI</option>
+                  <option value="SA">SA</option>
+                  <option value="CA">CA</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="tmFilterMaxAge">Idade Máx.</label>
+                <select class="select" id="tmFilterMaxAge">
+                  <option value="">Qualquer</option>
+                  <option value="23">Até 23 anos</option>
+                  <option value="26">Até 26 anos</option>
+                  <option value="29">Até 29 anos</option>
+                  <option value="32">Até 32 anos</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="tmFilterMaxVal">Valor Máx. (Mercado)</label>
+                <select class="select" id="tmFilterMaxVal">
+                  <option value="">Qualquer</option>
+                  <option value="3000000">Até R$ 3M</option>
+                  <option value="6000000">Até R$ 6M</option>
+                  <option value="10000000">Até R$ 10M</option>
+                  <option value="20000000">Até R$ 20M</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="tmFilterContract">Contrato</label>
+                <select class="select" id="tmFilterContract">
+                  <option value="">Todos</option>
+                  <option value="expiring">Fim até jun/2027 (Pré-Contrato)</option>
+                  <option value="2027">Fim em 2027</option>
+                  <option value="free">Livre / Sem Clube</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="tmResultsPanel"></div>
+          </div>
+
           <div class="filter-bar">
             <div class="filter-group span-2">
               <label class="filter-label" for="fSearch">Buscar jogador, clube ou país</label>

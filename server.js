@@ -48,6 +48,9 @@ const {
   normalizeText,
   scoutSinglePlayer,
   scoutBriefing,
+  searchTransfermarktPlayers,
+  searchTransfermarktClubs,
+  getTransfermarktClubPlayers,
   parseRequestBody
 } = require("./lib/scoutCore");
 
@@ -174,6 +177,7 @@ const server = http.createServer(async (req, res) => {
         hasApiKey: cfg.hasApiKey,
         model: cfg.model,
         useSearch: cfg.useSearch,
+        tmApiUrl: cfg.tmApiUrl,
         persistentDiskCache: true,
         platform: "local",
         port: PORT,
@@ -224,6 +228,37 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { players: saved });
     }
 
+    // 4.5. Transfermarkt — Busca de clubes ou jogadores
+    if (req.method === "GET" && pathname === "/api/transfermarkt/search") {
+      const q = String(urlObj.searchParams.get("q") || "").trim();
+      const mode = String(urlObj.searchParams.get("mode") || "club").toLowerCase() === "player" ? "player" : "club";
+      if (!q) return sendJson(res, 400, { error: "Informe um termo de busca (q)." });
+      try {
+        const results = mode === "player"
+          ? await searchTransfermarktPlayers(q)
+          : await searchTransfermarktClubs(q);
+        return sendJson(res, 200, { mode, query: q, results });
+      } catch (err) {
+        return sendJson(res, err.status === 429 ? 429 : 502, {
+          error: `Transfermarkt API indisponível no momento (${err.message}).`
+        });
+      }
+    }
+
+    // 4.6. Transfermarkt — Elenco completo de um clube
+    if (req.method === "GET" && pathname === "/api/transfermarkt/club") {
+      const id = String(urlObj.searchParams.get("id") || "").trim();
+      if (!id) return sendJson(res, 400, { error: "Informe o ID do clube (id)." });
+      try {
+        const data = await getTransfermarktClubPlayers(id);
+        return sendJson(res, 200, data);
+      } catch (err) {
+        return sendJson(res, err.status === 429 ? 429 : 502, {
+          error: `Não foi possível carregar o elenco do Transfermarkt (${err.message}).`
+        });
+      }
+    }
+
     // 5. Arquivos estáticos do Dashboard
     if (req.method === "GET") {
       return serveStatic(req, res, pathname);
@@ -242,6 +277,7 @@ server.listen(PORT, "127.0.0.1", () => {
   console.log("  EQUIPE SCOUT — GRÊMIO NOVORIZONTINO SAF 2027");
   console.log(`  Dashboard online em: http://localhost:${PORT}`);
   console.log(`  Modelo Gemini: ${cfg.model} (google_search: ${cfg.useSearch ? "ATIVO" : "DESATIVADO / econômico"})`);
+  console.log(`  Transfermarkt API: ${cfg.tmApiUrl}`);
   console.log(`  Cache crescente: data/scout_cache.json (${readCache().length} atleta(s))`);
   if (!cfg.hasApiKey) {
     console.log("");
