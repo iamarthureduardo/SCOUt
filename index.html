@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Equipe SCOUT — Grêmio Novorizontino SAF 2027 (Série A)</title>
+  <title>Equipe SCOUT — São Paulo FC 2027 (FIDC)</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -11,10 +11,10 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="brand-box">
-        <div class="brand-crest">GN</div>
+        <div class="brand-crest">SPFC</div>
         <div>
           <div class="brand-title">Equipe SCOUT</div>
-          <div class="brand-sub">Novorizontino SAF • 2027</div>
+          <div class="brand-sub">São Paulo FC • 2027</div>
         </div>
       </div>
 
@@ -39,7 +39,7 @@
         <div class="nav-section-label">Gestão & Pesquisa</div>
         <button class="nav-btn" data-tab="saf">
           <span class="nav-icon">💼</span>
-          <span>Comitê da SAF</span>
+          <span>Comitê FIDC</span>
         </button>
         <button class="nav-btn" data-tab="briefings">
           <span class="nav-icon">📋</span>
@@ -50,12 +50,12 @@
 
       <div class="sidebar-footer">
         <div class="dna-chip">
-          <strong>DNA Reativo • 3-5-2 / 5-4-1 / 4-4-2</strong>
-          <span>Meta 2027: 45+ pts (Permanência Série A)</span>
+          <strong>Posse &amp; Intensidade • 4-2-3-1 / 4-3-3</strong>
+          <span>Meta 2027: G-4 + Sul-Americana / Copa BR</span>
         </div>
         <div style="font-size:10.5px;line-height:1.35;">
           PES 2021 + Gogosz Ultimate<br />
-          SAF: Genilson / Edgard Montemor
+          Diretoria: Marcelo P. Gouvêa / Cícero Souza
         </div>
       </div>
     </aside>
@@ -68,25 +68,25 @@
 
         <div class="kpi-strip">
           <div class="kpi-pill">
-            <span class="kpi-label">Caixa Transferências</span>
-            <span class="kpi-val green" id="kpi-cash">R$ 20,0M</span>
+            <span class="kpi-label">Caixa FIDC</span>
+            <span class="kpi-val green" id="kpi-cash">R$ 25,0M</span>
           </div>
           <div class="kpi-pill">
             <span class="kpi-label">Folha Mensal / Teto</span>
-            <span class="kpi-val gold" id="kpi-payroll">R$ 0 / 3,8M</span>
+            <span class="kpi-val gold" id="kpi-payroll">R$ 0 / 14,0M</span>
           </div>
           <div class="kpi-pill">
             <span class="kpi-label">Elenco (Meta 26–30)</span>
             <span class="kpi-val" id="kpi-squad">0 / 30</span>
           </div>
           <div class="kpi-pill">
-            <span class="kpi-label">Exceções &gt;180k</span>
+            <span class="kpi-label">Exceções &gt;650k</span>
             <span class="kpi-val" id="kpi-exceptions">0 / 3</span>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <span class="api-status-pill offline" id="apiStatusPill" title="Status da integração Gemini API via node server.js">Modo Offline</span>
+          <span class="api-status-pill offline" id="apiStatusPill" title="Status da integração Gemini API + Transfermarkt">Modo Offline</span>
           <div class="currency-switch" title="Alternar moeda exibida">
             <button id="currBRL" class="active" data-currency="BRL">R$</button>
             <button id="currEUR" data-currency="EUR">€</button>
@@ -104,9 +104,9 @@
         <section id="view-radar" class="view-section active">
           <div class="view-header">
             <div>
-              <h1 class="view-title">Radar de Mercado Real — Brasil &amp; Mercosul</h1>
+              <h1 class="view-title">Radar de Mercado Real — São Paulo FC 2027</h1>
               <p class="view-subtitle">
-                Jogadores reais filtrados para o DNA Reativo (3-5-2 / 5-4-1 / 4-4-2) e para a realidade financeira "pés no chão" da SAF do Novorizontino em 2027.
+                Jogadores reais (Brasil &amp; Mercosul) avaliados para Posse Organizada &amp; Intensidade (4-2-3-1 / 4-3-3 / 3-4-2-1) sob os covenants de austeridade do FIDC.
               </p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -115,13 +115,13 @@
             </div>
           </div>
 
-          <!-- PAINEL SCOUT IA (CONSULTA QUALQUER JOGADOR VIA GEMINI API) -->
+          <!-- PAINEL SCOUT IA (CONSULTA QUALQUER JOGADOR VIA TRANSFERMARKT + GEMINI API) -->
           <div class="ai-scout-box">
             <div class="ai-scout-head">
               <div>
                 <div class="ai-scout-title">🤖 Scout IA — Consultar Qualquer Jogador do Mundo</div>
                 <div class="ai-scout-sub">
-                  Pesquisa dados reais via Gemini API + Google Search, salva em <code>data/scout_cache.json</code> e já calcula o veredito da SAF automaticamente.
+                  Combina dados reais do <strong>Transfermarkt</strong> + <strong>Gemini API</strong>, calcula o DNA Tricolor e já emite o parecer do Comitê FIDC automaticamente.
                 </div>
               </div>
               <span class="badge badge-gold" id="aiCacheCountBadge">Cache: 0 atletas</span>
@@ -130,11 +130,11 @@
             <form id="aiScoutForm" class="ai-scout-grid">
               <div class="filter-group span-2">
                 <label class="filter-label" for="aiPlayerName">Nome do Jogador *</label>
-                <input class="input" type="text" id="aiPlayerName" placeholder="Ex: Agustín Rogel, Caio Alexandre, Tomás Cuello..." required />
+                <input class="input" type="text" id="aiPlayerName" placeholder="Ex: Kevin Lomónaco, Patrick, Bruno Zapelli..." required />
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="aiClubHint">Clube / Pista (opcional)</label>
-                <input class="input" type="text" id="aiClubHint" placeholder="Ex: Hertha, Bahia, Athletico..." />
+                <input class="input" type="text" id="aiClubHint" placeholder="Ex: Independiente, Novorizontino..." />
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="aiCustomFee">Taxa no PES (R$, opc.)</label>
@@ -142,11 +142,11 @@
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="aiCustomSalary">Salário PES (R$, opc.)</label>
-                <input class="input" type="number" id="aiCustomSalary" min="0" step="5000" placeholder="Usar da API" />
+                <input class="input" type="number" id="aiCustomSalary" min="0" step="10000" placeholder="Usar da API" />
               </div>
               <div class="filter-group" style="justify-content:flex-end;">
                 <button type="submit" class="btn btn-gold" id="btnRunAiScout" style="height:36px;">
-                  🔍 Gerar Dossiê + SAF
+                  🔍 Gerar Dossiê + FIDC
                 </button>
               </div>
             </form>
@@ -160,7 +160,7 @@
               <div>
                 <div class="ai-scout-title" style="color:#7dd3fc;">📊 Explorador Transfermarkt — Filtrar Jogadores &amp; Elencos Reais</div>
                 <div class="ai-scout-sub">
-                  Busque qualquer clube (puxa o elenco inteiro real com valor de mercado e fim de contrato) ou jogador no Transfermarkt, filtre e envie com 1 clique para o <strong>Scout IA + SAF</strong>.
+                  Busque qualquer clube (puxa o elenco inteiro real com valor de mercado e fim de contrato) ou jogador no Transfermarkt, filtre e envie com 1 clique para o <strong>Scout IA + FIDC</strong>.
                 </div>
               </div>
               <span class="badge badge-blue">felipeall/transfermarkt-api</span>
@@ -176,7 +176,7 @@
               </div>
               <div class="filter-group span-2">
                 <label class="filter-label" for="tmSearchQuery">Clube ou Jogador</label>
-                <input class="input" type="text" id="tmSearchQuery" placeholder="Ex: Juventude, CRB, Boca Juniors, Peñarol..." required />
+                <input class="input" type="text" id="tmSearchQuery" placeholder="Ex: Novorizontino, Bahia, Racing Club, Boca Juniors..." required />
               </div>
               <div class="filter-group" style="justify-content:flex-end;">
                 <button type="submit" class="btn btn-secondary" id="btnTmSearch" style="height:36px;border-color:rgba(56,189,248,0.45);color:#7dd3fc;">
@@ -187,14 +187,16 @@
 
             <div class="tm-quick-chips">
               <span style="font-size:11px;color:var(--text-muted);font-weight:700;align-self:center;">Atalhos:</span>
+              <button type="button" class="tm-chip" data-tm-quick="Novorizontino">Novorizontino</button>
               <button type="button" class="tm-chip" data-tm-quick="Juventude">Juventude</button>
-              <button type="button" class="tm-chip" data-tm-quick="CRB">CRB</button>
-              <button type="button" class="tm-chip" data-tm-quick="Sport Recife">Sport</button>
-              <button type="button" class="tm-chip" data-tm-quick="Criciúma">Criciúma</button>
-              <button type="button" class="tm-chip" data-tm-quick="Vila Nova">Vila Nova</button>
+              <button type="button" class="tm-chip" data-tm-quick="Bahia">Bahia</button>
+              <button type="button" class="tm-chip" data-tm-quick="Athletico Paranaense">Athletico-PR</button>
+              <button type="button" class="tm-chip" data-tm-quick="Red Bull Bragantino">Bragantino</button>
               <button type="button" class="tm-chip" data-tm-quick="Boca Juniors">Boca Juniors</button>
+              <button type="button" class="tm-chip" data-tm-quick="Racing Club">Racing Club</button>
+              <button type="button" class="tm-chip" data-tm-quick="Independiente">Independiente</button>
               <button type="button" class="tm-chip" data-tm-quick="Peñarol">Peñarol</button>
-              <button type="button" class="tm-chip" data-tm-quick="Libertad">Libertad</button>
+              <button type="button" class="tm-chip" data-tm-quick="Nacional">Nacional</button>
             </div>
 
             <div class="tm-filter-row" id="tmFilterRow" style="display:none;">
@@ -227,10 +229,10 @@
                 <label class="filter-label" for="tmFilterMaxVal">Valor Máx. (Mercado)</label>
                 <select class="select" id="tmFilterMaxVal">
                   <option value="">Qualquer</option>
-                  <option value="3000000">Até R$ 3M</option>
-                  <option value="6000000">Até R$ 6M</option>
-                  <option value="10000000">Até R$ 10M</option>
-                  <option value="20000000">Até R$ 20M</option>
+                  <option value="5000000">Até R$ 5M</option>
+                  <option value="12000000">Até R$ 12M</option>
+                  <option value="25000000">Até R$ 25M</option>
+                  <option value="45000000">Até R$ 45M</option>
                 </select>
               </div>
               <div class="filter-group">
@@ -250,7 +252,7 @@
           <div class="filter-bar">
             <div class="filter-group span-2">
               <label class="filter-label" for="fSearch">Buscar jogador, clube ou país</label>
-              <input class="input" type="text" id="fSearch" placeholder="Ex: Maílton, Boca Juniors, Marcos Paulo..." />
+              <input class="input" type="text" id="fSearch" placeholder="Ex: Patrick, Rômulo, Alex Luna, Racing..." />
             </div>
             <div class="filter-group">
               <label class="filter-label" for="fPos">Posição</label>
@@ -258,12 +260,12 @@
                 <option value="">Todas</option>
                 <option value="GOL">GOL — Goleiro</option>
                 <option value="ZAG">ZAG — Zagueiro</option>
-                <option value="AD">AD — Ala/Lat. Direito</option>
-                <option value="AE">AE — Ala/Lat. Esquerdo</option>
+                <option value="AD">AD — Lat. Direito</option>
+                <option value="AE">AE — Lat. Esquerdo</option>
                 <option value="VOL">VOL — Volante</option>
                 <option value="MC">MC — Meio-campista</option>
                 <option value="MEI">MEI — Meia Armador</option>
-                <option value="SA">SA — Segundo Atacante</option>
+                <option value="SA">SA — Extremo / SA</option>
                 <option value="CA">CA — Centroavante</option>
               </select>
             </div>
@@ -286,13 +288,13 @@
               </select>
             </div>
             <div class="filter-group">
-              <label class="filter-label" for="fStatus">Parecer SAF</label>
+              <label class="filter-label" for="fStatus">Parecer FIDC</label>
               <select class="select" id="fStatus">
                 <option value="">Todos</option>
-                <option value="Aprovado SAF">Aprovado SAF</option>
+                <option value="Aprovado FIDC">Aprovado FIDC</option>
                 <option value="Oportunidade">Oportunidade</option>
                 <option value="Em Análise">Em Análise</option>
-                <option value="Alerta Financeiro">Alerta Financeiro</option>
+                <option value="Alerta FIDC">Alerta FIDC</option>
               </select>
             </div>
             <div class="filter-group">
@@ -300,19 +302,19 @@
               <select class="select" id="fMaxFee">
                 <option value="">Sem limite</option>
                 <option value="0">Zero (Livre / Pré-Contrato)</option>
-                <option value="3000000">Até R$ 3M</option>
-                <option value="6500000">Até R$ 6,5M</option>
-                <option value="10000000">Até R$ 10M</option>
+                <option value="5000000">Até R$ 5M</option>
+                <option value="12000000">Até R$ 12M</option>
+                <option value="25000000">Até R$ 25M</option>
               </select>
             </div>
             <div class="filter-group">
               <label class="filter-label" for="fMaxSalary">Teto Salarial (R$)</label>
               <select class="select" id="fMaxSalary">
                 <option value="">Sem limite</option>
-                <option value="120000">Até R$ 120k/mês</option>
-                <option value="160000">Até R$ 160k/mês</option>
-                <option value="180000">Até R$ 180k (Teto SAF)</option>
-                <option value="250000">Até R$ 250k (Exceção)</option>
+                <option value="250000">Até R$ 250k/mês</option>
+                <option value="450000">Até R$ 450k/mês</option>
+                <option value="650000">Até R$ 650k (Teto FIDC)</option>
+                <option value="900000">Até R$ 900k (Exceção)</option>
               </select>
             </div>
             <div class="filter-group">
@@ -322,7 +324,7 @@
                 <option value="price_asc">Menor Custo de Compra</option>
                 <option value="salary_asc">Menor Salário</option>
                 <option value="age_asc">Mais Jovens (Revenda)</option>
-                <option value="duels_desc">Maior Nota de Duelos</option>
+                <option value="duels_desc">Maior Construção &amp; Passe</option>
               </select>
             </div>
           </div>
@@ -341,7 +343,7 @@
             <div>
               <h1 class="view-title">Comparador Lado a Lado</h1>
               <p class="view-subtitle">
-                Compare até 3 alvos simultaneamente em custo, salário, idade, perfil físico e pilares do DNA Reativo antes de levar ao Comitê da SAF.
+                Compare até 3 alvos simultaneamente em custo, salário, idade, perfil físico e pilares do DNA Tricolor antes de levar ao Comitê FIDC.
               </p>
             </div>
             <button class="btn btn-ghost" id="btnClearCompare">Limpar Comparador</button>
@@ -364,14 +366,14 @@
             <div>
               <h1 class="view-title">Elenco 2027 &amp; Shadow Team</h1>
               <p class="view-subtitle">
-                Espelhe o plantel real do seu save no PES 2021 + Gogosz Ultimate. Edite salários, registre entradas/saídas e visualize carências no campo tático.
+                Espelhe o plantel real do São Paulo FC no seu save do PES 2021 + Gogosz Ultimate. Controle salários, crias de Cotia e visualize carências no campo tático.
               </p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <select class="select" id="formationSelect" style="width:auto;min-width:215px;">
-                <option value="3-5-2">3-5-2 (Bloco Médio / Transição)</option>
-                <option value="5-4-1">5-4-1 (Bloco Baixo / Fora)</option>
-                <option value="4-4-2">4-4-2 (Duas Linhas de 4)</option>
+              <select class="select" id="formationSelect" style="width:auto;min-width:240px;">
+                <option value="4-2-3-1">4-2-3-1 (Posse &amp; Intensidade)</option>
+                <option value="4-3-3">4-3-3 (Pressão Alta &amp; Amplitude)</option>
+                <option value="3-4-2-1">3-4-2-1 (Controle &amp; Mata-Mata)</option>
               </select>
               <button class="btn btn-gold" id="btnOpenAddSquad">+ Adicionar Jogador</button>
             </div>
@@ -382,7 +384,7 @@
           <div class="squad-layout">
             <div class="panel">
               <div class="panel-title">
-                <span id="pitchTitle">Shadow Team — 3-5-2</span>
+                <span id="pitchTitle">Shadow Team — 4-2-3-1</span>
                 <span class="badge badge-gold" id="pitchAvgAge">Média -- anos</span>
               </div>
               <p id="pitchDesc" style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;"></p>
@@ -397,7 +399,7 @@
             <div class="panel">
               <div class="panel-title">
                 <span>Plantel Atual (<span id="squadCountTitle">0</span> atletas)</span>
-                <span class="badge badge-muted">Meta SAF: 26–30</span>
+                <span class="badge badge-muted">Meta: 26–30</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -423,13 +425,13 @@
           </div>
         </section>
 
-        <!-- ========== ABA 4: COMITÊ DA SAF & SIMULADOR ========== -->
+        <!-- ========== ABA 4: COMITÊ FIDC & SIMULADOR ========== -->
         <section id="view-saf" class="view-section">
           <div class="view-header">
             <div>
-              <h1 class="view-title">Comitê da SAF &amp; Simulador de Proposta</h1>
+              <h1 class="view-title">Comitê FIDC &amp; Diretoria de Futebol</h1>
               <p class="view-subtitle">
-                Governança "pés no chão" de Genilson da Rocha Santos, Edgard Montemor e Família Biasi — simule propostas e veja se passam no crivo financeiro antes de fechar no PES 2021.
+                Austeridade fiscal da gestão Marcelo Portugal Gouvêa &amp; Cícero Souza — simule propostas sob os covenants do FIDC (dívida total &gt; R$ 1,054 bi) antes de fechar no PES 2021.
               </p>
             </div>
           </div>
@@ -439,15 +441,15 @@
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="panel">
                 <div class="panel-title">
-                  <span>Orçamento &amp; Estrutura SAF 2027</span>
-                  <span class="badge badge-gold">Série A</span>
+                  <span>Orçamento &amp; Covenants FIDC 2027</span>
+                  <span class="badge badge-gold">Dívida: R$ 1,054B</span>
                 </div>
                 <p style="font-size:12.5px;color:var(--text-secondary);" id="safPhilosophyText"></p>
 
                 <div style="margin-top:12px;">
                   <div style="display:flex;justify-content:space-between;font-size:12px;">
-                    <span style="color:var(--text-secondary)">Receita Projetada 2027 vs 2026</span>
-                    <strong id="safRevenueLabel" style="color:var(--gold)">R$ 108M (era ~R$ 15M)</strong>
+                    <span style="color:var(--text-secondary)">Receita Projetada 2027 (Déficit 2026: ~R$ 100M)</span>
+                    <strong id="safRevenueLabel" style="color:var(--gold)">R$ 720M</strong>
                   </div>
                   <div class="revenue-bar" id="revenueBar"></div>
                   <div class="revenue-legend" id="revenueLegend"></div>
@@ -476,8 +478,8 @@
                     <input class="input" type="number" step="0.05" min="3" max="12" id="cfgEurRate" />
                   </div>
                   <div>
-                    <label class="filter-label" for="cfgBudget">Caixa Inicial (R$)</label>
-                    <input class="input" type="number" step="500000" min="1000000" id="cfgBudget" />
+                    <label class="filter-label" for="cfgBudget">Caixa Inicial FIDC (R$)</label>
+                    <input class="input" type="number" step="1000000" min="1000000" id="cfgBudget" />
                   </div>
                 </div>
               </div>
@@ -492,7 +494,7 @@
             <div class="panel">
               <div class="panel-title">
                 <span>Simulador de Aprovação da Diretoria</span>
-                <span class="badge badge-blue">Genilson / Montemor</span>
+                <span class="badge badge-blue">Marcelo P. Gouvêa / Cícero</span>
               </div>
 
               <div class="form-group" style="margin-bottom:12px;">
@@ -503,7 +505,7 @@
               <form id="simForm" class="form-grid">
                 <div class="filter-group span-2">
                   <label class="filter-label" for="simName">Nome do Jogador</label>
-                  <input class="input" type="text" id="simName" placeholder="Ex: Maílton" required />
+                  <input class="input" type="text" id="simName" placeholder="Ex: Patrick" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simPos">Posição</label>
@@ -521,7 +523,7 @@
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simAge">Idade</label>
-                  <input class="input" type="number" id="simAge" min="16" max="42" value="26" required />
+                  <input class="input" type="number" id="simAge" min="16" max="42" value="25" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simDealType">Tipo de Negócio</label>
@@ -534,7 +536,7 @@
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simYears">Contrato (anos)</label>
-                  <input class="input" type="number" id="simYears" min="1" max="5" value="2" required />
+                  <input class="input" type="number" id="simYears" min="1" max="5" value="3" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simFee">Taxa de Transferência (R$)</label>
@@ -542,24 +544,24 @@
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simBonus">Luvas / Comissão (R$)</label>
-                  <input class="input" type="number" id="simBonus" min="0" step="50000" value="0" required />
+                  <input class="input" type="number" id="simBonus" min="0" step="100000" value="0" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simSalary">Salário Mensal (R$)</label>
-                  <input class="input" type="number" id="simSalary" min="10000" step="5000" value="140000" required />
+                  <input class="input" type="number" id="simSalary" min="20000" step="10000" value="320000" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="simFit">Aderência Tática (%)</label>
                   <input class="input" type="number" id="simFit" min="40" max="99" value="86" required />
                 </div>
                 <div class="filter-group span-2" style="flex-direction:row;align-items:center;gap:8px;padding:4px 0;">
-                  <input type="checkbox" id="simStarterRef" style="width:16px;height:16px;accent-color:var(--gold);" />
+                  <input type="checkbox" id="simStarterRef" style="width:16px;height:16px;accent-color:var(--brand-red);" />
                   <label for="simStarterRef" style="font-size:12.5px;color:var(--text-secondary);cursor:pointer;">
-                    Status de <strong>titular indiscutível / referência técnica</strong> (habilita vaga de exceção acima de R$ 180k/mês)
+                    Status de <strong>titular indiscutível / referência técnica</strong> (habilita vaga de exceção acima de R$ 650k/mês)
                   </label>
                 </div>
                 <div class="span-2" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-                  <button type="submit" class="btn btn-gold" style="flex:1;">Submeter ao Comitê da SAF</button>
+                  <button type="submit" class="btn btn-gold" style="flex:1;">Submeter ao Comitê FIDC</button>
                 </div>
               </form>
 
@@ -572,9 +574,9 @@
         <section id="view-briefings" class="view-section">
           <div class="view-header">
             <div>
-              <h1 class="view-title">Central de Pedidos de Scout &amp; Equipe Interna</h1>
+              <h1 class="view-title">Central de Pedidos de Scout &amp; CIFUT Barra Funda</h1>
               <p class="view-subtitle">
-                Abra ordens de busca específicas e gere o briefing pronto para copiar e colar aqui no chat quando quiser novas pesquisas reais na web.
+                Abra ordens de busca específicas, peça 5 nomes reais direto via IA ou copie o briefing pronto para pesquisar aqui no chat.
               </p>
             </div>
           </div>
@@ -587,7 +589,7 @@
               <form id="briefingForm" class="form-grid">
                 <div class="filter-group span-2">
                   <label class="filter-label" for="brTitle">Título do Pedido</label>
-                  <input class="input" type="text" id="brTitle" placeholder="Ex: Reserva jovem para Robson (SA rápido)" required />
+                  <input class="input" type="text" id="brTitle" placeholder="Ex: Reserva jovem para Lucas Moura (MEI 10)" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="brPos">Posição</label>
@@ -605,7 +607,7 @@
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="brFormation">Esquema Alvo</label>
-                  <input class="input" type="text" id="brFormation" value="3-5-2 / 5-4-1" required />
+                  <input class="input" type="text" id="brFormation" value="4-2-3-1 / 4-3-3" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="brMarket">Mercado</label>
@@ -621,19 +623,19 @@
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="brMaxFee">Taxa Máx. (R$)</label>
-                  <input class="input" type="number" id="brMaxFee" min="0" step="500000" value="4000000" required />
+                  <input class="input" type="number" id="brMaxFee" min="0" step="500000" value="10000000" required />
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="brMaxSalary">Salário Máx. (R$)</label>
-                  <input class="input" type="number" id="brMaxSalary" min="20000" step="5000" value="150000" required />
+                  <input class="input" type="number" id="brMaxSalary" min="30000" step="10000" value="500000" required />
                 </div>
                 <div class="filter-group span-2">
                   <label class="filter-label" for="brAge">Faixa Etária</label>
-                  <input class="input" type="text" id="brAge" value="20–27 anos" required />
+                  <input class="input" type="text" id="brAge" value="19–27 anos" required />
                 </div>
                 <div class="filter-group span-2">
                   <label class="filter-label" for="brProfile">Perfil Tático &amp; Observações</label>
-                  <textarea class="textarea" id="brProfile" placeholder="Descreva força física, pé preferido, bola aérea, transição..." required></textarea>
+                  <textarea class="textarea" id="brProfile" placeholder="Descreva passe entre linhas, pressão pós-perda, pé preferido, revenda..." required></textarea>
                 </div>
                 <div class="span-2">
                   <button type="submit" class="btn btn-gold" style="width:100%;">Salvar Pedido &amp; Gerar Briefing</button>
@@ -687,7 +689,7 @@
             <option value="Titular">Titular</option>
             <option value="Reforço 2027">Reforço 2027</option>
             <option value="Rotação">Rotação</option>
-            <option value="Base">Base</option>
+            <option value="Base Cotia">Base Cotia</option>
           </select>
         </div>
         <div class="filter-group">
@@ -712,11 +714,11 @@
         </div>
         <div class="filter-group">
           <label class="filter-label" for="sqSalary">Salário Mensal (R$)</label>
-          <input class="input" type="number" id="sqSalary" min="10000" step="5000" value="120000" required />
+          <input class="input" type="number" id="sqSalary" min="20000" step="10000" value="350000" required />
         </div>
         <div class="filter-group">
           <label class="filter-label" for="sqFit">Aderência Tática (%)</label>
-          <input class="input" type="number" id="sqFit" min="40" max="99" value="80" required />
+          <input class="input" type="number" id="sqFit" min="40" max="99" value="82" required />
         </div>
         <div class="filter-group span-2" id="sqFeeWrap">
           <label class="filter-label" for="sqFee">Custo da Transferência no Save (R$, 0 se livre/ajuste)</label>
@@ -724,7 +726,7 @@
         </div>
         <div class="filter-group span-2">
           <label class="filter-label" for="sqNotes">Observações</label>
-          <textarea class="textarea" id="sqNotes" placeholder="Função no 3-5-2, características no PES 2021..."></textarea>
+          <textarea class="textarea" id="sqNotes" placeholder="Função no 4-2-3-1, características no PES 2021..."></textarea>
         </div>
         <div class="span-2" style="display:flex;gap:8px;">
           <button type="submit" class="btn btn-gold" style="flex:1;">Salvar Jogador</button>
@@ -783,17 +785,17 @@
           </select>
         </div>
         <div class="filter-group">
-          <label class="filter-label" for="tgStatus">Status SAF</label>
+          <label class="filter-label" for="tgStatus">Status FIDC</label>
           <select class="select" id="tgStatus">
-            <option value="Aprovado SAF">Aprovado SAF</option>
+            <option value="Aprovado FIDC">Aprovado FIDC</option>
             <option value="Oportunidade">Oportunidade</option>
             <option value="Em Análise">Em Análise</option>
-            <option value="Alerta Financeiro">Alerta Financeiro</option>
+            <option value="Alerta FIDC">Alerta FIDC</option>
           </select>
         </div>
         <div class="filter-group">
           <label class="filter-label" for="tgAge">Idade</label>
-          <input class="input" type="number" id="tgAge" min="16" max="42" value="25" required />
+          <input class="input" type="number" id="tgAge" min="16" max="42" value="24" required />
         </div>
         <div class="filter-group">
           <label class="filter-label" for="tgHeight">Altura (cm)</label>
@@ -809,19 +811,19 @@
         </div>
         <div class="filter-group">
           <label class="filter-label" for="tgPrice">Pedida / Taxa (R$)</label>
-          <input class="input" type="number" id="tgPrice" min="0" step="100000" value="2500000" required />
+          <input class="input" type="number" id="tgPrice" min="0" step="100000" value="6000000" required />
         </div>
         <div class="filter-group">
           <label class="filter-label" for="tgSalary">Salário Est. (R$)</label>
-          <input class="input" type="number" id="tgSalary" min="10000" step="5000" value="120000" required />
+          <input class="input" type="number" id="tgSalary" min="20000" step="10000" value="320000" required />
         </div>
         <div class="filter-group">
           <label class="filter-label" for="tgFit">Aderência Tática (%)</label>
-          <input class="input" type="number" id="tgFit" min="40" max="99" value="84" required />
+          <input class="input" type="number" id="tgFit" min="40" max="99" value="85" required />
         </div>
         <div class="filter-group span-2">
           <label class="filter-label" for="tgSummary">Resumo / Observação de Scout</label>
-          <textarea class="textarea" id="tgSummary" placeholder="Desempenho real, encaixe no 3-5-2 e motivo da indicação..." required></textarea>
+          <textarea class="textarea" id="tgSummary" placeholder="Desempenho real, encaixe no 4-2-3-1 e motivo da indicação..." required></textarea>
         </div>
         <div class="span-2" style="display:flex;gap:8px;">
           <button type="submit" class="btn btn-gold" style="flex:1;">Adicionar ao Radar</button>
@@ -834,7 +836,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
-  <!-- SCRIPTS EM ORDEM OBRIGATÓRIA (COMPATÍVEL 100% COM file://) -->
+  <!-- SCRIPTS EM ORDEM OBRIGATÓRIA (COMPATÍVEL COM file:// E VERCEL) -->
   <script src="data/club.js"></script>
   <script src="data/squad.js"></script>
   <script src="data/targets.js"></script>

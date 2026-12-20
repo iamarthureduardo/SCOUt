@@ -1,6 +1,6 @@
 /* =====================================================================
-   EQUIPE SCOUT — MOTOR FINANCEIRO & GOVERNANÇA SAF
-   Regras reais de Genilson da Rocha Santos & Edgard Montemor (2027)
+   EQUIPE SCOUT — MOTOR FINANCEIRO & GOVERNANÇA FIDC (SÃO PAULO FC 2027)
+   Regras de Marcelo Portugal Gouvêa, Cícero Souza & Covenants FIDC
    ===================================================================== */
 window.FinanceEngine = (function () {
   function formatMoney(brlValue, currency, eurRate, compact) {
@@ -14,6 +14,10 @@ window.FinanceEngine = (function () {
     const sign = converted < 0 ? "-" : "";
 
     if (compact !== false) {
+      if (absVal >= 1000000000) {
+        const num = (absVal / 1000000000).toFixed(2).replace(".", ",");
+        return `${sign}${symbol} ${num}B`;
+      }
       if (absVal >= 1000000) {
         const num = (absVal / 1000000).toFixed(absVal >= 10000000 ? 1 : 2).replace(".", ",");
         return `${sign}${symbol} ${num}M`;
@@ -67,11 +71,11 @@ window.FinanceEngine = (function () {
     });
 
     const criticalNeeds = [];
-    if ((byPos.AD || 0) < 2) criticalNeeds.push("Ala/Lateral Direito (AD) — apenas " + (byPos.AD || 0) + " atleta(s) no elenco");
-    if ((byPos.AE || 0) < 2) criticalNeeds.push("Ala/Lateral Esquerdo (AE) — apenas " + (byPos.AE || 0) + " atleta(s)");
-    if ((byPos.ZAG || 0) < 5) criticalNeeds.push("Zagueiros (ZAG) — mínimo ideal de 5 para linha de 3");
-    if ((byPos.VOL || 0) < 4) criticalNeeds.push("Volantes (VOL) — profundidade curta para bloco reativo");
-    if ((byPos.CA || 0) + (byPos.SA || 0) < 5) criticalNeeds.push("Ataque (SA/CA) — poucas opções de rotação");
+    if ((byPos.MEI || 0) < 3) criticalNeeds.push("Meia Armador / Camisa 10 (MEI) — apenas " + (byPos.MEI || 0) + " atleta(s) após saída de Cauly");
+    if ((byPos.ZAG || 0) < 5) criticalNeeds.push("Zagueiro (ZAG) — profundidade curta após saída de Tolói");
+    if ((byPos.AD || 0) < 2) criticalNeeds.push("Lateral Direito (AD) — apenas " + (byPos.AD || 0) + " atleta(s)");
+    if ((byPos.AE || 0) < 2) criticalNeeds.push("Lateral Esquerdo (AE) — apenas " + (byPos.AE || 0) + " atleta(s)");
+    if ((byPos.SA || 0) + (byPos.CA || 0) < 5) criticalNeeds.push("Ataque (SA/CA) — poucas opções para 4 competições");
 
     return {
       monthlyPayroll,
@@ -120,52 +124,52 @@ window.FinanceEngine = (function () {
     let hardVeto = false;
     let needsCounter = false;
 
-    // 1. Orçamento de transferências + luvas
+    // 1. Caixa de transferências + covenants FIDC
     if (totalUpfront > currentFinances.netTransferBudget) {
       hardVeto = true;
       score -= 40;
-      alerts.push(`Custo imediato (taxa + luvas) excede o caixa líquido disponível de ${formatMoney(currentFinances.netTransferBudget, "BRL", club.currency.eurRate)}.`);
-    } else if (totalUpfront > currentFinances.netTransferBudget * 0.5 && totalUpfront > 0) {
+      alerts.push(`Custo imediato (taxa + luvas) excede o caixa líquido liberado pelo FIDC (${formatMoney(currentFinances.netTransferBudget, "BRL", club.currency.eurRate)}).`);
+    } else if (totalUpfront > currentFinances.netTransferBudget * 0.55 && totalUpfront > 0) {
       needsCounter = true;
       score -= 12;
-      alerts.push(`Consome mais de 50% do caixa restante de transferências em um único atleta.`);
+      alerts.push("Consome mais de 55% do caixa restante de transferências em um único jogador.");
     } else if (dealType === "Livre" || dealType === "Pré-Contrato") {
       score += 14;
-      pros.push("Modelo livre / pré-contrato preserva o caixa de transferências da SAF.");
+      pros.push("Modelo livre / pré-contrato protege o caixa e os covenants do FIDC.");
     } else if (dealType === "Empréstimo") {
       score += 12;
-      pros.push("Empréstimo reduz risco patrimonial em ano de estreia na Série A.");
+      pros.push("Empréstimo reduz risco financeiro no ano de reestruturação (dívida > R$ 1,05 bi).");
     } else {
-      pros.push("Taxa de aquisição dentro do caixa planejado para 2027.");
+      pros.push("Taxa de aquisição dentro do envelope aprovado para 2027.");
     }
 
-    // 2. Folha salarial mensal total
+    // 2. Folha salarial mensal total (teto R$ 14M/mês)
     if (projectedPayroll > fin.monthlyPayrollCap) {
       hardVeto = true;
       score -= 35;
-      alerts.push(`Estoura o teto mensal da folha do futebol (${formatSalary(fin.monthlyPayrollCap, "BRL", club.currency.eurRate)}).`);
+      alerts.push(`Estoura o teto mensal de austeridade da folha (${formatSalary(fin.monthlyPayrollCap, "BRL", club.currency.eurRate)}). Venda ou empreste atletas antes.`);
     } else if (projectedPayroll > fin.monthlyPayrollCap * 0.94) {
       score -= 8;
-      alerts.push("Deixa a folha muito próxima do limite (margem menor que 6% para a janela do meio do ano).");
+      alerts.push("Deixa a folha acima de 94% do teto — risco de descumprir meta de corte de gastos em 2027.");
     } else {
       score += 6;
-      pros.push("Folha salarial global segue controlada abaixo do teto de R$ 3,8M/mês.");
+      pros.push(`Folha global segue controlada abaixo do teto de ${formatSalary(fin.monthlyPayrollCap, "BRL", club.currency.eurRate)}.`);
     }
 
-    // 3. Teto salarial individual
+    // 3. Teto salarial individual (R$ 650k padrão / R$ 900k exceção)
     if (salaryBRL > fin.individualSalaryException) {
       hardVeto = true;
       score -= 35;
-      alerts.push(`Salário acima do teto absoluto de exceção da SAF (${formatSalary(fin.individualSalaryException, "BRL", club.currency.eurRate)}).`);
+      alerts.push(`Salário acima do teto absoluto de exceção do São Paulo (${formatSalary(fin.individualSalaryException, "BRL", club.currency.eurRate)}).`);
     } else if (salaryBRL > fin.individualSalaryCap) {
       if (currentFinances.exceptionCount >= fin.maxSalaryExceptions) {
         hardVeto = true;
         score -= 22;
-        alerts.push(`Limite de ${fin.maxSalaryExceptions} exceções salariais (> R$ 180k/mês) já atingido no elenco.`);
+        alerts.push(`Limite de ${fin.maxSalaryExceptions} exceções salariais (> ${formatSalary(fin.individualSalaryCap, "BRL", club.currency.eurRate)}) já atingido (Wendell, Lucas Moura e Calleri). Libere uma vaga antes.`);
       } else if (!isStarterRef) {
         needsCounter = true;
         score -= 14;
-        alerts.push(`Acima do teto padrão (${formatSalary(fin.individualSalaryCap, "BRL", club.currency.eurRate)}). Exige justificativa de titular indiscutível.`);
+        alerts.push(`Acima do teto padrão (${formatSalary(fin.individualSalaryCap, "BRL", club.currency.eurRate)}). Exige justificativa de titular absoluto.`);
       } else {
         score -= 4;
         alerts.push(`Utilizará vaga de exceção salarial (${currentFinances.exceptionCount + 1}/${fin.maxSalaryExceptions}).`);
@@ -179,44 +183,47 @@ window.FinanceEngine = (function () {
     if (age >= 31 && contractYears > fin.maxContractYearsOver31) {
       needsCounter = true;
       score -= 18;
-      alerts.push(`Política SAF: atletas com 31+ anos não recebem contrato superior a ${fin.maxContractYearsOver31} anos (risco de passivo em caso de queda).`);
+      alerts.push(`Política FIDC: atletas com 31+ anos não recebem contrato superior a ${fin.maxContractYearsOver31} anos (evitar passivo trabalhista futuro).`);
     } else if (age <= 24) {
       score += 12;
-      pros.push(`Atleta sub-25 (${age} anos): ativo com alto potencial de revenda para o projeto SAF.`);
+      pros.push(`Atleta sub-25 (${age} anos): ativo com potencial de revenda em Euro para abater a dívida.`);
     } else if (age <= 29) {
       score += 6;
-      pros.push(`Idade de auge competitivo (${age} anos) para entrega imediata na Série A.`);
+      pros.push(`Idade de auge competitivo (${age} anos) para desempenho imediato no MorumBIS.`);
     } else if (age >= 34) {
       score -= 10;
-      alerts.push(`Atleta veterano (${age} anos): atenção à intensidade física no 3-5-2 e baixo valor de revenda.`);
+      alerts.push(`Atleta veterano (${age} anos): atenção à intensidade pós-perda e baixo retorno de revenda.`);
     }
 
     // 5. Tamanho do elenco
     if (currentFinances.squadCount >= fin.maxSquadSize) {
       needsCounter = true;
       score -= 15;
-      alerts.push(`Elenco já atingiu o limite máximo de ${fin.maxSquadSize} jogadores. Libere ou empreste alguém antes.`);
+      alerts.push(`Elenco já atingiu ${fin.maxSquadSize} jogadores. Libere espaço na folha (ou empreste) antes de fechar.`);
     } else if (currentFinances.squadCount < fin.minSquadSize) {
       score += 5;
-      pros.push(`Ajuda a atingir a meta da diretoria de ${fin.minSquadSize}–${fin.maxSquadSize} atletas para suportar Paulistão + Série A.`);
+      pros.push(`Ajuda a manter elenco competitivo (${fin.minSquadSize}–${fin.maxSquadSize} atletas) para 4 competições.`);
     }
 
-    // 6. Prioridade de carência real do elenco
-    if (pos === "AD" && (currentFinances.byPos.AD || 0) < 2) {
-      score += 10;
-      pros.push("Preenche a carência crítica #1 do elenco (Ala/Lateral Direito).");
+    // 6. Prioridade de carência real do SPFC 2027
+    if (pos === "MEI" && (currentFinances.byPos.MEI || 0) < 3) {
+      score += 8;
+      pros.push("Ataca a carência prioritária na armação após o retorno de Cauly ao Bahia.");
     } else if (pos === "ZAG" && tacticalFit >= 84) {
+      score += 6;
+      pros.push("Reforça o sistema defensivo após a saída de Rafael Tolói.");
+    } else if (pos === "SA" && age <= 26) {
       score += 4;
-      pros.push("Fortalece a profundidade da linha de 3 zagueiros.");
+      pros.push("Adiciona juventude e 1x1 pelos lados no MorumBIS.");
     }
 
-    // 7. Aderência tática
+    // 7. Aderência tática (Posse Organizada & Intensidade)
     if (tacticalFit >= 86) {
       score += 8;
-      pros.push(`Excelente encaixe no DNA Reativo (${tacticalFit}% de aderência).`);
+      pros.push(`Excelente aderência ao DNA de Posse & Intensidade (${tacticalFit}%).`);
     } else if (tacticalFit < 75) {
       score -= 12;
-      alerts.push(`Baixa aderência ao modelo reativo (${tacticalFit}%). Pode sobrar intensidade defensiva.`);
+      alerts.push(`Baixa aderência ao modelo de Posse & Intensidade (${tacticalFit}%).`);
     }
 
     score = Math.max(5, Math.min(99, Math.round(score)));
@@ -228,7 +235,6 @@ window.FinanceEngine = (function () {
       status = "CONTRAPROPOSTA";
     }
 
-    // Sugestão automática de contraproposta
     const suggestedFee = Math.max(0, Math.min(feeBRL, Math.round(currentFinances.netTransferBudget * 0.42 / 100000) * 100000));
     const suggestedSalary = Math.min(
       salaryBRL,
@@ -249,19 +255,18 @@ window.FinanceEngine = (function () {
           contractYears: suggestedYears
         };
 
-    // Falas realistas de Genilson da Rocha Santos & Edgard Montemor
-    let genilsonQuote = "";
-    let montemorQuote = "";
+    let presidentQuote = "";
+    let executiveQuote = "";
 
     if (status === "APROVADO") {
-      genilsonQuote = `"Operação responsável. O salto de receita da Série A não pode cegar o Novorizontino — essa proposta por ${name} mantém o caixa protegido e o CT Gino de Biasi como prioridade."`;
-      montemorQuote = `"Dentro da nossa cartilha. Encaixe técnico validado pelo CIFUT e compromisso financeiro saudável para a temporada inteira."`;
+      presidentQuote = `"Aprovado dentro da nossa responsabilidade fiscal. Com a dívida acima de R$ 1 bilhão, toda contratação como ${name} precisa respeitar o FIDC e fortalecer o São Paulo sem hipotecar o futuro."`;
+      executiveQuote = `"Operação cirúrgica. Encaixe tático aprovado no CIFUT, dentro do teto salarial e preservando espaço para nossas crias de Cotia."`;
     } else if (status === "CONTRAPROPOSTA") {
-      genilsonQuote = `"O atleta tem mérito esportivo, professor, mas não vamos estourar nosso modelo por pressa. Se ajustar valores ou prazo, voltamos à mesa com segurança."`;
-      montemorQuote = `"Recomendo reestruturar: teto de ${formatSalary(suggestedSalary, "BRL", club.currency.eurRate)}, prazo máximo de ${suggestedYears} ano(s) e menor desembolso inicial para manter fôlego em julho."`;
+      presidentQuote = `"O atleta agrada, mas cancelamos até festa de posse para dar exemplo de austeridade. Só fechamos se os números respeitarem nosso orçamento."`;
+      executiveQuote = `"Sugiro reestruturar: teto de ${formatSalary(suggestedSalary, "BRL", club.currency.eurRate)}, prazo máximo de ${suggestedYears} ano(s) e desembolso inicial menor para proteger o caixa."`;
     } else {
-      genilsonQuote = `"Não posso autorizar. O erro clássico de quem sobe para a Série A é inflar a folha e comprometer o clube em caso de oscilação. Nossa governança SAF exige dizer não aqui."`;
-      montemorQuote = `"Fora do envelope financeiro ou da regra de elenco atual. Sugiro buscar empréstimo, mercado livre ou opções mais jovens no radar Brasil/Mercosul com custo-benefício real."`;
+      presidentQuote = `"Vetado pelo Comitê e pelos covenants do FIDC. Não vamos repetir os déficits de 2026 nem inflar a folha acima da nossa capacidade de pagamento."`;
+      executiveQuote = `"Fora do envelope financeiro atual. Recomendo vender/liberar salários antes, ou buscar empréstimo, fim de contrato ou solução Made in Cotia."`;
     }
 
     return {
@@ -274,8 +279,11 @@ window.FinanceEngine = (function () {
       pros,
       alerts,
       counterOffer,
-      genilsonQuote,
-      montemorQuote
+      presidentQuote,
+      executiveQuote,
+      // Aliases de compatibilidade
+      genilsonQuote: presidentQuote,
+      montemorQuote: executiveQuote
     };
   }
 

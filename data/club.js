@@ -1,157 +1,159 @@
 /* =====================================================================
-   EQUIPE SCOUT — GRÊMIO NOVORIZONTINO SAF 2027
+   EQUIPE SCOUT — SÃO PAULO FUTEBOL CLUBE 2027 (FIDC & AUSTERIDADE)
    Dados institucionais, orçamento, governança e esquemas táticos.
-   Carregado via <script> para compatibilidade total com file://
+   Carregado via <script> para compatibilidade total com file:// e Vercel
    ===================================================================== */
 window.SCOUT_DB = window.SCOUT_DB || {};
 
 window.SCOUT_DB.club = {
-  id: "novorizontino-2027",
-  name: "Grêmio Novorizontino",
-  shortName: "Novorizontino",
-  nickname: "Tigre do Vale",
+  id: "spfc-2027",
+  name: "São Paulo Futebol Clube",
+  shortName: "São Paulo",
+  nickname: "Tricolor Paulista",
   season: 2027,
-  division: "Campeonato Brasileiro — Série A",
-  stadium: "Estádio Dr. Jorge Ismael de Biasi (Jorjão)",
-  trainingCenter: "CT Gino de Biasi",
-  city: "Novo Horizonte, SP",
-  context2026: "Campeão inédito da Série B 2026 (73 pts, melhor ataque com 67 gols) e vice-campeão Paulista 2026. Estreia no Paulistão 2027 em 10/01 contra o Corinthians na Neo Química Arena.",
+  division: "Série A • Copa Sul-Americana • Copa do Brasil • Paulistão",
+  stadium: "Estádio Cícero Pompeu de Toledo (MorumBIS)",
+  trainingCenter: "CT da Barra Funda & CFA Laudo Natel (Cotia)",
+  city: "São Paulo, SP",
+  context2026: "Transição política histórica: Marcelo Portugal Gouvêa (eleito em 10/12/2026) assume para o triênio 2027–2029 com foco total em austeridade após dívida superar R$ 1,054 bilhão e déficit de quase R$ 100M no futebol em 2026. Estreia no Paulistão 2027 em janeiro contra o Mirassol.",
   governance: {
-    model: "SAF (Sociedade Anônima do Futebol)",
-    president: "Genilson da Rocha Santos",
-    footballExecutive: "Edgard Montemor",
-    controllingGroup: "Família Biasi (Jorge Ismael de Biasi Filho e Roberto de Biasi)",
-    currentCoachReal: "Enderson Moreira (base real; você assume o comando no save)",
-    philosophy: "Pés no chão, rigor de caixa e sustentabilidade. Evitar o erro clássico de clubes recém-promovidos que incham a folha salarial com contratos longos — parte relevante das novas receitas da Série A é reservada para modernização do CT, departamentos internos, tecnologia e staff multidisciplinar."
+    model: "Associação + FIDC (Covenants de Austeridade)",
+    president: "Marcelo Portugal Gouvêa",
+    footballExecutive: "Cícero Souza",
+    controllingGroup: "Comitê de Crédito FIDC (OutField Ventures / Galapagos Capital)",
+    currentCoachReal: "Rafael Guanaes (base real; você assume o comando no save)",
+    philosophy: "Austeridade fiscal obrigatória e proteção dos covenants do FIDC (R$ 400M). Com dívida total acima de R$ 1,054 bi, a ordem de Marcelo Portugal Gouvêa e Cícero Souza é cortar a folha, não assumir novas dívidas bancárias, aproveitar crias de Cotia (Made in Cotia) e buscar reforços cirúrgicos — livres, empréstimos ou ativos sub-25 com revenda."
   },
   currency: {
     default: "BRL",
     eurRate: 6.10 // 1 € = R$ 6,10 (editável no painel)
   },
   finances: {
-    totalRevenue2027: 108000000,       // ~R$ 108M (cotas Série A + patrocínios + bilheteria + Paulistão)
-    previousRevenue2026: 15000000,     // ~R$ 15M em cotas na Série B
-    ctAndStructureReserve: 28000000,   // Investimento em CT Gino de Biasi, staff, dados e reserva de liquidez
-    operationalBudget: 24000000,       // Viagens, logística, base, médico e encargos administrativos
-    annualPayrollCap: 45600000,        // R$ 3,8M/mês * 12 (teto total da folha do futebol profissional)
-    monthlyPayrollCap: 3800000,        // R$ 3.800.000/mês
-    transferBudget: 20000000,          // R$ 20.000.000 líquido para taxas de transferência + luvas
-    individualSalaryCap: 180000,       // Teto padrão individual
-    individualSalaryException: 250000, // Teto de exceção (referência técnica / titular indiscutível)
-    maxSalaryExceptions: 3,            // Máximo de atletas acima de R$ 180k/mês
+    totalRevenue2027: 720000000,       // ~R$ 720M (receita operacional projetada 2027)
+    previousRevenue2026: 685000000,    // Referência 2026 (com déficit de ~R$ 100M no futebol)
+    totalDebt2026: 1054000000,         // Dívida total consolidada em set/2026
+    deficit2026: 100000000,            // Déficit operacional acumulado do futebol em 2026
+    ctAndStructureReserve: 260000000,  // Serviço da dívida, FIDC (CDI + spread) e passivos
+    operationalBudget: 267000000,      // Operacional, MorumBIS, Barra Funda, CFA Cotia e impostos
+    annualPayrollCap: 168000000,       // R$ 14,0M/mês * 12 (teto rígido da folha 2027)
+    monthlyPayrollCap: 14000000,       // R$ 14.000.000/mês
+    transferBudget: 25000000,          // R$ 25.000.000 líquido para taxas + luvas (covenant FIDC)
+    individualSalaryCap: 650000,       // Teto padrão individual mensal
+    individualSalaryException: 900000, // Teto de exceção (referência técnica / ídolo)
+    maxSalaryExceptions: 3,            // Máximo de atletas acima de R$ 650k/mês
     minSquadSize: 26,
     maxSquadSize: 30,
-    maxContractYearsOver31: 2          // Política SAF: máx 2 anos para atletas 31+
+    maxContractYearsOver31: 2          // Política FIDC: máx 2 anos para atletas 31+
   },
   revenueBreakdown: [
-    { label: "Folha Salarial (Teto Anual)", value: 45600000, color: "#F5C400" },
-    { label: "CT, Estrutura, Staff & Reserva SAF", value: 28000000, color: "#38BDF8" },
-    { label: "Operacional, Logística & Base", value: 24000000, color: "#94A3B8" },
-    { label: "Caixa de Transferências & Luvas", value: 20000000, color: "#22C55E" }
+    { label: "Serviço da Dívida & FIDC", value: 260000000, color: "#ef4444" },
+    { label: "Operacional, MorumBIS & Cotia", value: 267000000, color: "#64748b" },
+    { label: "Folha Salarial (Teto Anual)", value: 168000000, color: "#ffffff" },
+    { label: "Caixa Transferências & Luvas", value: 25000000, color: "#22c55e" }
   ],
   tacticalDNA: {
-    title: "DNA Reativo & Solidez Defensiva",
-    targetPoints: "45+ pontos (Permanência consolidada na Série A)",
+    title: "Posse Organizada & Intensidade",
+    targetPoints: "G-4 no Brasileirão + Título da Sul-Americana / Copa BR",
     pillars: [
-      { key: "duelos", label: "Duelos Físicos", desc: "Imposição no 1x1 defensivo, desarmes e firmeza no contato." },
-      { key: "bolaAerea", label: "Bola Aérea", desc: "Defesa sólida de cruzamentos e força em bolas paradas ofensivas." },
-      { key: "transicao", label: "Transição Rápida", desc: "Ataque vertical em poucos passes após roubada de bola." },
-      { key: "intensidade", label: "Intensidade & Recomposição", desc: "Compactação sem bola, fôlego para ala-a-ala e disciplina tática." }
+      { key: "construcao", label: "Construção & Passe", desc: "Saída qualificada desde a defesa, jogo apoiado e passe vertical entre linhas." },
+      { key: "pressao", label: "Pressão Pós-Perda", desc: "Reação imediata após perder a bola para recuperar alto no campo rival." },
+      { key: "transicao", label: "Transição & 1x1", desc: "Extremos agudos, infiltração pelas beiradas e velocidade para atacar espaços." },
+      { key: "duelos", label: "Duelos & Físico", desc: "Solidez nos confrontos centrais, vigor físico em mata-matas e bola parada." }
     ]
   },
   formations: {
-    "3-5-2": {
-      label: "3-5-2 (Bloco Médio / Transição)",
-      desc: "Linha de 3 zagueiros protegendo a área, alas com alto vigor físico, 2 volantes de cobertura + 1 articulador vertical e dupla de ataque complementar (mobilidade + referência).",
+    "4-2-3-1": {
+      label: "4-2-3-1 (Posse & Intensidade — Padrão)",
+      desc: "Base protagonista no MorumBIS: dupla de volantes de construção e pressão (Pablo Maia / Marcos Antônio), meia central articulando próximo a Calleri e extremos de 1x1.",
       slots: [
         { id: "gol", label: "GOL", accept: ["GOL"], x: 50, y: 89, priority: "estavel" },
-        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 26, y: 74, priority: "atencao", note: "Ideal: canhoto ou bom passe lateral" },
-        { id: "zag_c", label: "ZAG (C)", accept: ["ZAG"], x: 50, y: 76, priority: "estavel", note: "Líder de bola aérea" },
-        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 74, y: 74, priority: "estavel", note: "Forte em cobertura de espaço" },
-        { id: "ae", label: "AE", accept: ["AE"], x: 11, y: 51, priority: "estavel", note: "Fôlego para corredor inteiro" },
-        { id: "ad", label: "AD", accept: ["AD"], x: 89, y: 51, priority: "critica", note: "Prioridade #1: só Madson no elenco" },
-        { id: "vol_1", label: "VOL (5)", accept: ["VOL"], x: 37, y: 58, priority: "atencao", note: "Primeiro volante marcador" },
-        { id: "vol_2", label: "VOL/MC (8)", accept: ["VOL", "MC"], x: 63, y: 58, priority: "estavel", note: "Chegada e saída vertical" },
-        { id: "mei", label: "MEI (10)", accept: ["MEI", "MC"], x: 50, y: 40, priority: "estavel", note: "Ligação rápida com a dupla" },
-        { id: "sa", label: "SA", accept: ["SA", "CA"], x: 37, y: 20, priority: "estavel", note: "Velocidade em transição" },
-        { id: "ca", label: "CA", accept: ["CA", "SA"], x: 63, y: 18, priority: "estavel", note: "Referência física / pivô" }
+        { id: "ae", label: "LE", accept: ["AE"], x: 15, y: 71, priority: "estavel", note: "Wendell / Enzo Díaz dão profundidade" },
+        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 38, y: 75, priority: "estavel", note: "Canhoto/saída limpa (Sabino/Dória)" },
+        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 62, y: 75, priority: "atencao", note: "Atenção à possível saída de Arboleda" },
+        { id: "ad", label: "LD", accept: ["AD"], x: 85, y: 71, priority: "estavel", note: "Lucas Ramon / Cédric / Felisberto" },
+        { id: "vol_1", label: "VOL (5)", accept: ["VOL"], x: 38, y: 54, priority: "estavel", note: "Equilíbrio e proteção da zaga" },
+        { id: "vol_2", label: "VOL (8)", accept: ["VOL", "MC"], x: 62, y: 54, priority: "estavel", note: "Motor de saída qualificada" },
+        { id: "pe", label: "PE/SA", accept: ["SA", "MEI"], x: 16, y: 34, priority: "estavel", note: "1x1 e corte para dentro" },
+        { id: "mei", label: "MEI (10)", accept: ["MEI", "MC"], x: 50, y: 36, priority: "critica", note: "Prioridade: reposição de Cauly e reserva p/ Lucas" },
+        { id: "pd", label: "PD/SA", accept: ["SA", "MEI"], x: 84, y: 34, priority: "estavel", note: "Atacando linha de fundo / diagonal" },
+        { id: "ca", label: "CA (9)", accept: ["CA"], x: 50, y: 16, priority: "estavel", note: "Calleri referência de área" }
       ]
     },
-    "5-4-1": {
-      label: "5-4-1 (Bloco Baixo / Fora de Casa)",
-      desc: "Compactação máxima contra gigantes da Série A fora do Jorjão: 5 defensores fechando corredores, 4 meias/extremos disciplinados e 1 atacante de pivô e escape.",
+    "4-3-3": {
+      label: "4-3-3 (Pressão Alta & Amplitude)",
+      desc: "Alternativa para sufocar adversários no MorumBIS: três meio-campistas móveis ocupando o terço final, alas/pontas abertos e Calleri centralizado atacando a pequena área.",
       slots: [
         { id: "gol", label: "GOL", accept: ["GOL"], x: 50, y: 89, priority: "estavel" },
-        { id: "ae", label: "AE", accept: ["AE"], x: 10, y: 69, priority: "estavel" },
-        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 30, y: 74, priority: "atencao" },
-        { id: "zag_c", label: "ZAG (C)", accept: ["ZAG"], x: 50, y: 76, priority: "estavel" },
-        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 70, y: 74, priority: "estavel" },
-        { id: "ad", label: "AD", accept: ["AD"], x: 90, y: 69, priority: "critica", note: "Carência de reserva/titular imediato" },
-        { id: "me", label: "ME/SA", accept: ["SA", "MEI", "AE"], x: 16, y: 44, priority: "estavel" },
-        { id: "vol_1", label: "VOL (5)", accept: ["VOL"], x: 38, y: 50, priority: "atencao" },
-        { id: "vol_2", label: "VOL (8)", accept: ["VOL", "MC"], x: 62, y: 50, priority: "estavel" },
-        { id: "md", label: "MD/SA", accept: ["SA", "MEI", "AD"], x: 84, y: 44, priority: "estavel" },
-        { id: "ca", label: "CA", accept: ["CA"], x: 50, y: 19, priority: "estavel" }
+        { id: "ae", label: "LE", accept: ["AE"], x: 15, y: 71, priority: "estavel" },
+        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 38, y: 75, priority: "estavel" },
+        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 62, y: 75, priority: "atencao" },
+        { id: "ad", label: "LD", accept: ["AD"], x: 85, y: 71, priority: "estavel" },
+        { id: "vol_1", label: "VOL (5)", accept: ["VOL"], x: 50, y: 58, priority: "estavel" },
+        { id: "mc_e", label: "MC (E)", accept: ["MC", "VOL", "MEI"], x: 31, y: 44, priority: "atencao" },
+        { id: "mc_d", label: "MC (D)", accept: ["MC", "VOL", "MEI"], x: 69, y: 44, priority: "estavel" },
+        { id: "pe", label: "PE", accept: ["SA"], x: 18, y: 24, priority: "estavel" },
+        { id: "ca", label: "CA", accept: ["CA"], x: 50, y: 16, priority: "estavel" },
+        { id: "pd", label: "PD", accept: ["SA"], x: 82, y: 24, priority: "estavel" }
       ]
     },
-    "4-4-2": {
-      label: "4-4-2 (Duas Linhas de 4)",
-      desc: "Alternativa equilibrada para jogos no Jorjão: defesa sólida com 4 defensores, duas linhas compactas protegendo o funil central e dupla de ataque atacando a última linha.",
+    "3-4-2-1": {
+      label: "3-4-2-1 (Controle & Mata-Mata)",
+      desc: "Linha de 3 para jogos grandes de Sul-Americana e Copa do Brasil: construção com superioridade numérica, alas liberados e dois meias-atacantes próximos a Calleri.",
       slots: [
         { id: "gol", label: "GOL", accept: ["GOL"], x: 50, y: 89, priority: "estavel" },
-        { id: "ae", label: "LE", accept: ["AE"], x: 15, y: 70, priority: "estavel" },
-        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 38, y: 74, priority: "atencao" },
-        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 62, y: 74, priority: "estavel" },
-        { id: "ad", label: "LD", accept: ["AD"], x: 85, y: 70, priority: "critica", note: "Prioridade #1 no mercado" },
-        { id: "me", label: "ME", accept: ["MEI", "SA"], x: 15, y: 45, priority: "estavel" },
-        { id: "vol_1", label: "VOL", accept: ["VOL"], x: 38, y: 49, priority: "atencao" },
-        { id: "vol_2", label: "MC/VOL", accept: ["MC", "VOL"], x: 62, y: 49, priority: "estavel" },
-        { id: "md", label: "MD", accept: ["SA", "MEI"], x: 85, y: 45, priority: "estavel" },
-        { id: "sa", label: "SA", accept: ["SA", "CA"], x: 37, y: 20, priority: "estavel" },
-        { id: "ca", label: "CA", accept: ["CA"], x: 63, y: 18, priority: "estavel" }
+        { id: "zag_e", label: "ZAG (E)", accept: ["ZAG"], x: 26, y: 74, priority: "estavel" },
+        { id: "zag_c", label: "ZAG (C)", accept: ["ZAG"], x: 50, y: 76, priority: "atencao" },
+        { id: "zag_d", label: "ZAG (D)", accept: ["ZAG"], x: 74, y: 74, priority: "atencao" },
+        { id: "ae", label: "AE", accept: ["AE"], x: 11, y: 50, priority: "estavel" },
+        { id: "ad", label: "AD", accept: ["AD"], x: 89, y: 50, priority: "estavel" },
+        { id: "vol_1", label: "VOL (5)", accept: ["VOL"], x: 38, y: 54, priority: "estavel" },
+        { id: "vol_2", label: "VOL (8)", accept: ["VOL", "MC"], x: 62, y: 54, priority: "estavel" },
+        { id: "mei_e", label: "MEI (E)", accept: ["MEI", "SA"], x: 34, y: 31, priority: "critica" },
+        { id: "mei_d", label: "MEI (D)", accept: ["MEI", "SA"], x: 66, y: 31, priority: "estavel" },
+        { id: "ca", label: "CA", accept: ["CA"], x: 50, y: 15, priority: "estavel" }
       ]
     }
   },
   scoutingStaff: [
     {
       id: "sc-coord",
-      name: "Henrique Almeida",
-      role: "Coordenador de Scout / CIFUT",
-      region: "Nacional & Estratégia SAF",
-      focus: "Validação final de perfil tático (3-5-2 / 5-4-1 / 4-4-2) e equilíbrio financeiro.",
+      name: "Eduardo Barros",
+      role: "Coordenador do CIFUT (Barra Funda)",
+      region: "Estratégia & Compliance FIDC",
+      focus: "Validação de encaixe em posse/pressão e respeito rigoroso aos covenants de folha.",
       badge: "Direção"
     },
     {
       id: "sc-data",
-      name: "Camila Nogueira",
+      name: "Mariana Vasconcelos",
       role: "Analista de Dados & Vídeo",
-      region: "Séries A, B e Ligas Sul-Americanas",
-      focus: "Métricas de duelos aéreos, interceptações, xG/90 e aceleração em transição.",
+      region: "Séries A/B e América do Sul",
+      focus: "Passes progressivos, PPDA (pressão pós-perda), xG/90 e eficiência em 1x1 ofensivo.",
       badge: "Dados"
     },
     {
       id: "sc-br",
-      name: "Marcos Tavares",
-      role: "Olheiro Brasil (Séries A, B e C)",
-      region: "Brasil & Paulistão",
-      focus: "Destaques da Série B 2026, estaduais e jovens sub-24 prontos para a elite.",
+      name: "Ricardo Fonseca",
+      role: "Olheiro Brasil (Séries A & B)",
+      region: "Mercado Nacional & Estaduais",
+      focus: "Destaques acessíveis da Série A/B (ex: Patrick do Novorizontino) e oportunidades de empréstimo.",
       badge: "Brasil"
     },
     {
       id: "sc-merco",
-      name: "Diego Ferreyra",
+      name: "Hernán Salgado",
       role: "Olheiro Mercosul",
       region: "ARG, URU, PAR, COL, EQU",
-      focus: "Jogadores físicos, intensos e com margem de revenda ou empréstimo viável.",
+      focus: "Talentos sub-24 prontos para MorumBIS com forte potencial de revenda em Euro.",
       badge: "Mercosul"
     },
     {
-      id: "sc-free",
-      name: "Rafael Mendes",
-      role: "Analista de Oportunidades & Livres",
-      region: "Fim de Contrato & Empréstimos",
-      focus: "Atletas livres em dez/2026, reservas subutilizados da Série A e pré-contratos.",
-      badge: "Mercado"
+      id: "sc-cotia",
+      name: "Lucas Andrade",
+      role: "Coordenador de Transição Made in Cotia",
+      region: "CFA Laudo Natel (Sub-17 / Sub-20)",
+      focus: "Promoção sustentável de joias da base para reduzir folha e gerar receitas de venda.",
+      badge: "Cotia"
     }
   ]
 };

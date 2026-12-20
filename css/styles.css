@@ -1,23 +1,29 @@
 /* =====================================================================
-   EQUIPE SCOUT — GRÊMIO NOVORIZONTINO SAF 2027
-   Visual Dark Mode CIFUT (Preto/Grafite + Amarelo-Ouro #F5C400)
+   EQUIPE SCOUT — SÃO PAULO FUTEBOL CLUBE 2027 (FIDC & AUSTERIDADE)
+   Visual Dark Mode Tricolor (Preto/Grafite + Vermelho SPFC + Branco)
    ===================================================================== */
 :root {
-  --bg-base: #0b0d10;
-  --bg-surface: #13171d;
-  --bg-elevated: #191f28;
-  --bg-hover: #202733;
-  --border: #252d3a;
-  --border-strong: #333e50;
+  --bg-base: #0a0b0e;
+  --bg-surface: #12141a;
+  --bg-elevated: #191c24;
+  --bg-hover: #212530;
+  --border: #262b36;
+  --border-strong: #373f4f;
 
-  --gold: #f5c400;
-  --gold-bright: #ffd633;
-  --gold-soft: rgba(245, 196, 0, 0.14);
-  --gold-border: rgba(245, 196, 0, 0.38);
+  --brand-red: #e11d2e;
+  --brand-red-bright: #f43f5e;
+  --brand-red-soft: rgba(225, 29, 46, 0.16);
+  --brand-red-border: rgba(225, 29, 46, 0.45);
 
-  --text-main: #f3f5f8;
-  --text-secondary: #a6b0c0;
-  --text-muted: #6f7b8e;
+  /* Aliases semânticos reapontados para a paleta Tricolor */
+  --gold: #f43f5e;
+  --gold-bright: #ffffff;
+  --gold-soft: rgba(225, 29, 46, 0.16);
+  --gold-border: rgba(225, 29, 46, 0.45);
+
+  --text-main: #f5f6f8;
+  --text-secondary: #adb5c4;
+  --text-muted: #768094;
 
   --green: #22c55e;
   --green-soft: rgba(34, 197, 94, 0.14);
@@ -32,7 +38,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -118,18 +124,19 @@ a:hover {
 }
 
 .brand-crest {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #f5c400 0%, #cfa100 100%);
-  color: #0b0d10;
+  background: linear-gradient(135deg, #e11d2e 0%, #e11d2e 33%, #ffffff 33%, #ffffff 66%, #111318 66%, #111318 100%);
+  color: #ffffff;
   font-weight: 900;
-  font-size: 16px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: -0.5px;
-  box-shadow: 0 0 0 2px rgba(245, 196, 0, 0.25), 0 6px 18px rgba(245, 196, 0, 0.2);
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 2px #000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 0 6px 18px rgba(225, 29, 46, 0.28);
   flex-shrink: 0;
 }
 
@@ -210,8 +217,8 @@ a:hover {
 }
 
 .nav-btn.active .nav-badge {
-  background: var(--gold);
-  color: #0b0d10;
+  background: var(--brand-red);
+  color: #ffffff;
 }
 
 .sidebar-footer {
@@ -333,8 +340,8 @@ a:hover {
 }
 
 .currency-switch button.active {
-  background: var(--gold);
-  color: #0b0d10;
+  background: var(--brand-red);
+  color: #ffffff;
 }
 
 /* Content */
@@ -387,11 +394,11 @@ a:hover {
 }
 
 .btn-gold {
-  background: var(--gold);
-  color: #0b0d10;
+  background: var(--brand-red);
+  color: #ffffff;
 }
 .btn-gold:hover {
-  background: var(--gold-bright);
+  background: #f0293b;
   transform: translateY(-1px);
 }
 
@@ -549,8 +556,8 @@ a:hover {
   border-radius: 6px;
   font-size: 11px;
   font-weight: 800;
-  background: var(--gold);
-  color: #0b0d10;
+  background: #e11d2e;
+  color: #ffffff;
   letter-spacing: 0.3px;
 }
 
@@ -558,8 +565,8 @@ a:hover {
 .pos-tag.zag { background: #22c55e; color: #052e16; }
 .pos-tag.ad, .pos-tag.ae { background: #14b8a6; color: #042f2e; }
 .pos-tag.vol, .pos-tag.mc { background: #f59e0b; color: #1c1002; }
-.pos-tag.mei { background: #f5c400; color: #0b0d10; }
-.pos-tag.sa, .pos-tag.ca { background: #ef4444; color: #fff; }
+.pos-tag.mei { background: #ffffff; color: #0a0b0e; }
+.pos-tag.sa, .pos-tag.ca { background: #e11d2e; color: #ffffff; }
 
 /* Target Grid & Cards */
 .results-meta {
@@ -1253,7 +1260,7 @@ tr:hover td {
 .api-status-pill.offline::before { background: #64748b; }
 
 .ai-scout-box {
-  background: linear-gradient(135deg, rgba(245, 196, 0, 0.08) 0%, rgba(19, 23, 29, 0.98) 45%, #13171d 100%);
+  background: linear-gradient(135deg, rgba(225, 29, 46, 0.12) 0%, rgba(18, 20, 26, 0.98) 45%, #12141a 100%);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-md);
   padding: 16px;

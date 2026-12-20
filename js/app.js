@@ -3,7 +3,7 @@
    Controlador SPA (100% Vanilla JS, zero fetch, compatível com file://)
    ===================================================================== */
 (function () {
-  const STORAGE_KEY = "novorizontino_scout_2027_v1";
+  const STORAGE_KEY = "spfc_scout_2027_v1";
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -26,12 +26,12 @@
       targets: deepClone(db.targets),
       briefings: deepClone(db.briefings),
       departures: deepClone(db.recentDepartures || []),
-      watchlist: ["tg-mailton", "tg-marcos-paulo", "tg-raul", "tg-isidro-pitta"],
-      compareIds: ["tg-mailton", "tg-pedro-milans", "tg-igor-formiga"],
+      watchlist: ["tg-patrick", "tg-marcos-paulo", "tg-romulo", "tg-alex-luna"],
+      compareIds: ["tg-romulo", "tg-alex-luna", "tg-bruno-zapelli"],
       transactions: [],
       currency: db.club.currency.default || "BRL",
       eurRate: db.club.currency.eurRate || 6.10,
-      formation: "3-5-2",
+      formation: "4-2-3-1",
       onlyWatchlist: false
     };
   }
@@ -242,7 +242,7 @@
         isStarterRef: salToUse > state.club.finances.individualSalaryCap
       };
       const evalRes = window.FinanceEngine.evaluateProposal(proposal, state.club, getFinances());
-      const dna = player.dna || { duelos: 75, transicao: 75, bolaAerea: 75, intensidade: 75 };
+      const dna = getDna(player);
       const sourcesHtml = Array.isArray(player.sources) && player.sources.length
         ? `<div class="ext-links" style="margin-top:8px;">` +
           player.sources.slice(0, 4).map((s) => `<a class="ext-link-btn" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml((s.title || "Fonte").slice(0, 28))} ↗</a>`).join("") +
@@ -285,17 +285,17 @@
             </div>
 
             <div class="dna-mini-grid" style="margin-bottom:8px;">
-              <div class="dna-bar-row"><div class="dna-bar-label"><span>Duelos</span><strong>${dna.duelos}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div></div>
-              <div class="dna-bar-row"><div class="dna-bar-label"><span>Bola Aérea</span><strong>${dna.bolaAerea}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.bolaAerea)}" style="width:${dna.bolaAerea}%"></div></div></div>
+              <div class="dna-bar-row"><div class="dna-bar-label"><span>Construção</span><strong>${dna.construcao}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.construcao)}" style="width:${dna.construcao}%"></div></div></div>
+              <div class="dna-bar-row"><div class="dna-bar-label"><span>Pressão</span><strong>${dna.pressao}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.pressao)}" style="width:${dna.pressao}%"></div></div></div>
               <div class="dna-bar-row"><div class="dna-bar-label"><span>Transição</span><strong>${dna.transicao}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.transicao)}" style="width:${dna.transicao}%"></div></div></div>
-              <div class="dna-bar-row"><div class="dna-bar-label"><span>Intensidade</span><strong>${dna.intensidade}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.intensidade)}" style="width:${dna.intensidade}%"></div></div></div>
+              <div class="dna-bar-row"><div class="dna-bar-label"><span>Duelos</span><strong>${dna.duelos}</strong></div><div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div></div>
             </div>
 
             ${sourcesHtml}
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
               <button type="button" class="btn btn-secondary btn-sm" id="aiOpenDossierBtn">Abrir Dossiê Completo</button>
-              <button type="button" class="btn btn-gold btn-sm" id="aiSendSimBtn">Ir p/ Simulador SAF</button>
+              <button type="button" class="btn btn-gold btn-sm" id="aiSendSimBtn">Ir p/ Simulador FIDC</button>
               <button type="button" class="btn btn-ghost btn-sm" id="aiRefreshBtn">↻ Reatualizar da API</button>
             </div>
           </div>
@@ -303,7 +303,7 @@
           <div class="verdict-box ${evalRes.status}" style="margin-top:0;">
             <div class="verdict-head">
               <div>
-                <div style="font-size:10px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Parecer Automático SAF</div>
+                <div style="font-size:10px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Parecer Automático FIDC</div>
                 <div class="verdict-title">${evalRes.status}</div>
               </div>
               <div class="pc-fit-ring" style="width:46px;height:46px;">
@@ -311,8 +311,8 @@
                 <small>PTS</small>
               </div>
             </div>
-            <div class="quote-card"><strong>Genilson da Rocha Santos</strong>${escapeHtml(evalRes.genilsonQuote)}</div>
-            <div class="quote-card"><strong>Edgard Montemor</strong>${escapeHtml(evalRes.montemorQuote)}</div>
+            <div class="quote-card"><strong>Marcelo Portugal Gouvêa (Presidente)</strong>${escapeHtml(evalRes.presidentQuote)}</div>
+            <div class="quote-card"><strong>Cícero Souza (Executivo de Futebol)</strong>${escapeHtml(evalRes.executiveQuote)}</div>
             ${evalRes.alerts.length ? `<ul class="list-bullets" style="margin-top:8px;">${evalRes.alerts.slice(0, 3).map((a) => `<li style="color:#fecaca;">${escapeHtml(a)}</li>`).join("")}</ul>` : ""}
           </div>
         </div>
@@ -422,10 +422,20 @@
   }
 
   function statusBadgeClass(status) {
-    if (status === "Aprovado SAF") return "badge-green";
+    if (status === "Aprovado FIDC" || status === "Aprovado SAF") return "badge-green";
     if (status === "Oportunidade") return "badge-blue";
     if (status === "Em Análise") return "badge-amber";
     return "badge-red";
+  }
+
+  function getDna(obj) {
+    const d = (obj && obj.dna) || {};
+    return {
+      construcao: d.construcao ?? d.transicao ?? 76,
+      pressao: d.pressao ?? d.intensidade ?? 76,
+      transicao: d.transicao ?? 76,
+      duelos: d.duelos ?? d.bolaAerea ?? 74
+    };
   }
 
   function barClass(val) {
@@ -602,7 +612,7 @@
                   <td>${escapeHtml(p.contractEnd || "Sob consulta")}</td>
                   <td><span class="badge ${p.dealType === "Livre" || p.dealType === "Pré-Contrato" ? "badge-green" : "badge-muted"}">${escapeHtml(p.dealType)}</span></td>
                   <td style="white-space:nowrap;">
-                    <button type="button" class="btn btn-gold btn-sm" data-tm-ai-idx="${idx}">🤖 Dossiê + SAF</button>
+                    <button type="button" class="btn btn-gold btn-sm" data-tm-ai-idx="${idx}">🤖 Dossiê + FIDC</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-tm-add-idx="${idx}">+ Radar</button>
                     ${p.tmUrl ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(p.tmUrl)}" target="_blank" rel="noopener" title="Abrir perfil no Transfermarkt">TM ↗</a>` : ""}
                   </td>
@@ -651,17 +661,17 @@
           foot: p.foot || "Destro",
           pos: p.pos,
           secondaryPos: "",
-          role352: `Importado do Transfermarkt (${p.posRaw || p.pos})`,
+          roleTactical: `Importado do Transfermarkt (${p.posRaw || p.pos})`,
           dealType: p.dealType,
           marketValueBRL: p.marketValueBRL || 0,
           askingPriceBRL: asking,
-          estSalaryBRL: p.estSalaryBRL || 120000,
+          estSalaryBRL: p.estSalaryBRL || 240000,
           contractEnd: p.contractEnd || "Sob consulta",
           tacticalFit: 80,
-          dna: { duelos: 78, transicao: 78, bolaAerea: 76, intensidade: 80 },
-          safStatus: (p.estSalaryBRL > 180000 || asking > 9500000) ? "Alerta Financeiro" : (asking === 0 ? "Oportunidade" : "Em Análise"),
+          dna: { construcao: 78, pressao: 78, transicao: 78, duelos: 76 },
+          safStatus: (p.estSalaryBRL > 650000 || asking > 15000000) ? "Alerta FIDC" : (asking === 0 ? "Oportunidade" : "Em Análise"),
           scoutName: "Transfermarkt API",
-          summary2026: `Atleta importado diretamente do Transfermarkt (${p.club}${p.contractEnd ? ", contrato até " + p.contractEnd : ""}). Use 'Dossiê + SAF' para análise tática detalhada.`,
+          summary2026: `Atleta importado diretamente do Transfermarkt (${p.club}${p.contractEnd ? ", contrato até " + p.contractEnd : ""}). Use 'Dossiê + FIDC' para análise tática detalhada.`,
           pros: ["Dados reais de clube, contrato e valor de mercado do Transfermarkt"],
           cons: ["Salário é estimativa inicial — ajuste no Simulador SAF se necessário"],
           pesTip: "Verifique overall e atributos defensivos no Gogosz Ultimate.",
@@ -740,7 +750,7 @@
     let list = state.targets.filter((t) => {
       if (state.onlyWatchlist && !state.watchlist.includes(t.id)) return false;
       if (q) {
-        const hay = `${t.name} ${t.club} ${t.country} ${t.league} ${t.role352 || ""}`.toLowerCase();
+        const hay = `${t.name} ${t.club} ${t.country} ${t.league} ${t.roleTactical || t.role352 || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (pos && t.pos !== pos && !(t.secondaryPos || "").split("/").includes(pos)) return false;
@@ -756,7 +766,7 @@
       if (sort === "price_asc") return (a.askingPriceBRL || 0) - (b.askingPriceBRL || 0);
       if (sort === "salary_asc") return (a.estSalaryBRL || 0) - (b.estSalaryBRL || 0);
       if (sort === "age_asc") return a.age - b.age;
-      if (sort === "duels_desc") return (b.dna?.duelos || 0) - (a.dna?.duelos || 0);
+      if (sort === "duels_desc") return (getDna(b).construcao || 0) - (getDna(a).construcao || 0);
       return (b.tacticalFit || 0) - (a.tacticalFit || 0);
     });
 
@@ -783,7 +793,7 @@
       const isFav = state.watchlist.includes(t.id);
       const isCmp = state.compareIds.includes(t.id);
       const feeText = t.askingPriceBRL === 0 ? "Livre / Zero" : fmt(t.askingPriceBRL);
-      const dna = t.dna || { duelos: 75, transicao: 75, bolaAerea: 75, intensidade: 75 };
+      const dna = getDna(t);
 
       return `
         <article class="player-card">
@@ -795,7 +805,7 @@
                 <div class="pc-club">${escapeHtml(t.club)} • ${escapeHtml(t.country)}</div>
               </div>
             </div>
-            <div class="pc-fit-ring" title="Aderência ao DNA Reativo (3-5-2 / 5-4-1 / 4-4-2)">
+            <div class="pc-fit-ring" title="Aderência ao DNA Posse & Intensidade (4-2-3-1 / 4-3-3 / 3-4-2-1)">
               <span>${t.tacticalFit}</span>
               <small>DNA</small>
             </div>
@@ -825,26 +835,26 @@
 
           <div class="dna-mini-grid">
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Duelos</span><strong>${dna.duelos}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
+              <div class="dna-bar-label"><span>Construção</span><strong>${dna.construcao}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.construcao)}" style="width:${dna.construcao}%"></div></div>
             </div>
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Bola Aérea</span><strong>${dna.bolaAerea}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.bolaAerea)}" style="width:${dna.bolaAerea}%"></div></div>
+              <div class="dna-bar-label"><span>Pressão</span><strong>${dna.pressao}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.pressao)}" style="width:${dna.pressao}%"></div></div>
             </div>
             <div class="dna-bar-row">
               <div class="dna-bar-label"><span>Transição</span><strong>${dna.transicao}</strong></div>
               <div class="dna-track"><div class="dna-fill ${barClass(dna.transicao)}" style="width:${dna.transicao}%"></div></div>
             </div>
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Intensidade</span><strong>${dna.intensidade}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.intensidade)}" style="width:${dna.intensidade}%"></div></div>
+              <div class="dna-bar-label"><span>Duelos</span><strong>${dna.duelos}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
             </div>
           </div>
 
           <div class="pc-actions">
             <button class="btn btn-secondary btn-sm" data-action="dossier" data-id="${escapeHtml(t.id)}">Dossiê</button>
-            <button class="btn btn-gold btn-sm" data-action="simulate" data-id="${escapeHtml(t.id)}">Avaliar SAF</button>
+            <button class="btn btn-gold btn-sm" data-action="simulate" data-id="${escapeHtml(t.id)}">Avaliar FIDC</button>
             <button class="btn-icon ${isCmp ? "active" : ""}" data-action="compare" data-id="${escapeHtml(t.id)}" title="Comparar lado a lado">⚖</button>
             <button class="btn-icon ${isFav ? "active" : ""}" data-action="fav" data-id="${escapeHtml(t.id)}" title="Favoritar">★</button>
           </div>
@@ -895,27 +905,27 @@
       </div>
 
       <div class="panel" style="background:var(--bg-base);margin-bottom:12px;">
-        <div style="font-size:11px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:4px;">Função no 3-5-2 / 5-4-1 / 4-4-2</div>
-        <strong style="font-size:13.5px;display:block;margin-bottom:6px;">${escapeHtml(t.role352 || "Composição tática")}</strong>
+        <div style="font-size:11px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:4px;">Função no 4-2-3-1 / 4-3-3 / 3-4-2-1</div>
+        <strong style="font-size:13.5px;display:block;margin-bottom:6px;">${escapeHtml(t.roleTactical || t.role352 || "Composição tática")}</strong>
         <p style="font-size:12.5px;color:var(--text-secondary);">${escapeHtml(t.summary2026 || "")}</p>
       </div>
 
       <div class="dna-mini-grid" style="margin-bottom:14px;background:var(--bg-base);border:1px solid var(--border);border-radius:10px;padding:12px;">
         <div class="dna-bar-row">
-          <div class="dna-bar-label"><span>Duelos Físicos</span><strong>${dna.duelos}/100</strong></div>
-          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
+          <div class="dna-bar-label"><span>Construção &amp; Passe</span><strong>${dna.construcao}/100</strong></div>
+          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.construcao)}" style="width:${dna.construcao}%"></div></div>
         </div>
         <div class="dna-bar-row">
-          <div class="dna-bar-label"><span>Bola Aérea</span><strong>${dna.bolaAerea}/100</strong></div>
-          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.bolaAerea)}" style="width:${dna.bolaAerea}%"></div></div>
+          <div class="dna-bar-label"><span>Pressão Pós-Perda</span><strong>${dna.pressao}/100</strong></div>
+          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.pressao)}" style="width:${dna.pressao}%"></div></div>
         </div>
         <div class="dna-bar-row">
-          <div class="dna-bar-label"><span>Transição Rápida</span><strong>${dna.transicao}/100</strong></div>
+          <div class="dna-bar-label"><span>Transição &amp; 1x1</span><strong>${dna.transicao}/100</strong></div>
           <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.transicao)}" style="width:${dna.transicao}%"></div></div>
         </div>
         <div class="dna-bar-row">
-          <div class="dna-bar-label"><span>Intensidade &amp; Recomposição</span><strong>${dna.intensidade}/100</strong></div>
-          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.intensidade)}" style="width:${dna.intensidade}%"></div></div>
+          <div class="dna-bar-label"><span>Duelos &amp; Físico</span><strong>${dna.duelos}/100</strong></div>
+          <div class="dna-track" style="height:7px;"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
         </div>
       </div>
 
@@ -944,7 +954,7 @@
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
-        <button class="btn btn-gold" id="modalSimBtn" style="flex:1;">Submeter ao Comitê da SAF</button>
+        <button class="btn btn-gold" id="modalSimBtn" style="flex:1;">Submeter ao Comitê FIDC</button>
         <button class="btn btn-secondary" id="modalCmpBtn">${state.compareIds.includes(t.id) ? "Remover do Comparador" : "Adicionar ao Comparador"}</button>
       </div>
     `;
@@ -1016,7 +1026,7 @@
     }
 
     container.innerHTML = `<div class="compare-grid">` + players.map((t) => {
-      const dna = t.dna || { duelos: 75, transicao: 75, bolaAerea: 75, intensidade: 75 };
+      const dna = getDna(t);
       return `
         <div class="compare-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -1044,20 +1054,20 @@
 
           <div style="display:flex;flex-direction:column;gap:7px;">
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Duelos Físicos</span><strong>${dna.duelos}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
+              <div class="dna-bar-label"><span>Construção &amp; Passe</span><strong>${dna.construcao}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.construcao)}" style="width:${dna.construcao}%"></div></div>
             </div>
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Bola Aérea</span><strong>${dna.bolaAerea}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.bolaAerea)}" style="width:${dna.bolaAerea}%"></div></div>
+              <div class="dna-bar-label"><span>Pressão Pós-Perda</span><strong>${dna.pressao}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.pressao)}" style="width:${dna.pressao}%"></div></div>
             </div>
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Transição Rápida</span><strong>${dna.transicao}</strong></div>
+              <div class="dna-bar-label"><span>Transição &amp; 1x1</span><strong>${dna.transicao}</strong></div>
               <div class="dna-track"><div class="dna-fill ${barClass(dna.transicao)}" style="width:${dna.transicao}%"></div></div>
             </div>
             <div class="dna-bar-row">
-              <div class="dna-bar-label"><span>Intensidade</span><strong>${dna.intensidade}</strong></div>
-              <div class="dna-track"><div class="dna-fill ${barClass(dna.intensidade)}" style="width:${dna.intensidade}%"></div></div>
+              <div class="dna-bar-label"><span>Duelos &amp; Físico</span><strong>${dna.duelos}</strong></div>
+              <div class="dna-track"><div class="dna-fill ${barClass(dna.duelos)}" style="width:${dna.duelos}%"></div></div>
             </div>
           </div>
 
@@ -1068,7 +1078,7 @@
 
           <div style="display:flex;gap:6px;margin-top:auto;">
             <button class="btn btn-secondary btn-sm" style="flex:1;" data-cmp-dossier="${escapeHtml(t.id)}">Dossiê</button>
-            <button class="btn btn-gold btn-sm" style="flex:1;" data-cmp-sim="${escapeHtml(t.id)}">Avaliar SAF</button>
+            <button class="btn btn-gold btn-sm" style="flex:1;" data-cmp-sim="${escapeHtml(t.id)}">Avaliar FIDC</button>
           </div>
         </div>
       `;
@@ -1088,8 +1098,8 @@
   /* ===================== ABA 3: ELENCO & SHADOW TEAM ===================== */
   function renderSquadView() {
     const f = getFinances();
-    const formKey = state.formation || "3-5-2";
-    const formation = state.club.formations[formKey] || state.club.formations["3-5-2"];
+    const formKey = state.formation || "4-2-3-1";
+    const formation = state.club.formations[formKey] || state.club.formations["4-2-3-1"];
 
     document.getElementById("formationSelect").value = formKey;
     document.getElementById("pitchTitle").textContent = `Shadow Team — ${formation.label}`;
@@ -1128,7 +1138,7 @@
 
       // Determinar severidade real dinâmica
       let severity = "estavel";
-      if (!starter || (slot.accept.includes("AD") && (f.byPos.AD || 0) < 2)) {
+      if (!starter || (slot.accept.includes("MEI") && (f.byPos.MEI || 0) < 3)) {
         severity = "critica";
       } else if (!backup) {
         severity = "atencao";
@@ -1250,7 +1260,7 @@
     const club = state.club;
     document.getElementById("safPhilosophyText").textContent = club.governance.philosophy;
     document.getElementById("safRevenueLabel").textContent =
-      `${fmt(club.finances.totalRevenue2027)} (era ~${fmt(club.finances.previousRevenue2026)})`;
+      `${fmt(club.finances.totalRevenue2027)} (Dívida: ${fmt(club.finances.totalDebt2026 || 1054000000)})`;
 
     const totalParts = club.revenueBreakdown.reduce((s, x) => s + x.value, 0);
     document.getElementById("revenueBar").innerHTML = club.revenueBreakdown
@@ -1365,7 +1375,7 @@
       <div class="verdict-box ${res.status}">
         <div class="verdict-head">
           <div>
-            <div style="font-size:10.5px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Veredito do Comitê SAF</div>
+            <div style="font-size:10.5px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Veredito do Comitê FIDC</div>
             <div class="verdict-title">${res.status}</div>
           </div>
           <div class="pc-fit-ring" style="width:52px;height:52px;">
@@ -1383,8 +1393,8 @@
         ${prosHtml ? `<ul class="list-bullets" style="margin-bottom:8px;">${prosHtml}</ul>` : ""}
         ${alertsHtml ? `<ul class="list-bullets" style="margin-bottom:8px;">${alertsHtml}</ul>` : ""}
 
-        <div class="quote-card"><strong>Genilson da Rocha Santos (Presidente SAF)</strong>${escapeHtml(res.genilsonQuote)}</div>
-        <div class="quote-card"><strong>Edgard Montemor (Executivo de Futebol)</strong>${escapeHtml(res.montemorQuote)}</div>
+        <div class="quote-card"><strong>Marcelo Portugal Gouvêa (Presidente)</strong>${escapeHtml(res.presidentQuote)}</div>
+        <div class="quote-card"><strong>Cícero Souza (Executivo de Futebol)</strong>${escapeHtml(res.executiveQuote)}</div>
         ${counterHtml}
 
         ${res.status !== "VETADO"
@@ -1531,7 +1541,7 @@
     const b = state.briefings.find((x) => x.id === id);
     if (!b) return;
     const text =
-`[PEDIDO DE SCOUT — NOVORIZONTINO SAF 2027 (PES 2021 + Gogosz Ultimate)]
+`[PEDIDO DE SCOUT — SÃO PAULO FC 2027 (FIDC / PES 2021 + Gogosz Ultimate)]
 Título: ${b.title}
 Posição: ${b.pos} | Esquema: ${b.formation}
 Mercado: ${b.market} | Modelo: ${b.dealType}
@@ -1539,7 +1549,7 @@ Teto de Taxa: ${fmt(b.maxFeeBRL)} | Teto Salarial: ${fmtSal(b.maxSalaryBRL)}
 Faixa Etária: ${b.ageRange}
 Perfil desejado: ${b.profile}
 
-Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing e na realidade financeira pés no chão da SAF.`;
+Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing e na realidade de austeridade do FIDC do São Paulo.`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
@@ -1557,7 +1567,7 @@ Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `novorizontino-scout-2027-backup.json`;
+    a.download = `spfc-scout-2027-backup.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1615,7 +1625,7 @@ Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing
       e.target.value = "";
     });
     document.getElementById("btnReset").addEventListener("click", () => {
-      if (!window.confirm("Restaurar a base oficial do Novorizontino 2027? Todas as edições locais do save serão resetadas.")) return;
+      if (!window.confirm("Restaurar a base oficial do São Paulo FC 2027? Todas as edições locais do save serão resetadas.")) return;
       state = buildDefaultState();
       saveState();
       updateHeader();
@@ -1785,18 +1795,18 @@ Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing
         foot: document.getElementById("tgFoot").value,
         pos: document.getElementById("tgPos").value,
         secondaryPos: "",
-        role352: "Observação manual da comissão técnica",
+        roleTactical: "Observação manual da comissão técnica",
         dealType: document.getElementById("tgDeal").value,
         marketValueBRL: Number(document.getElementById("tgPrice").value) || 0,
         askingPriceBRL: Number(document.getElementById("tgPrice").value) || 0,
-        estSalaryBRL: Number(document.getElementById("tgSalary").value) || 100000,
+        estSalaryBRL: Number(document.getElementById("tgSalary").value) || 260000,
         contractEnd: "Sob consulta",
         tacticalFit: Number(document.getElementById("tgFit").value) || 82,
         dna: {
-          duelos: Number(document.getElementById("tgFit").value) || 80,
+          construcao: Number(document.getElementById("tgFit").value) || 80,
+          pressao: 80,
           transicao: 80,
-          bolaAerea: 78,
-          intensidade: 82
+          duelos: 78
         },
         safStatus: document.getElementById("tgStatus").value,
         scoutName: "Comissão Técnica",
@@ -1864,11 +1874,11 @@ Por favor, pesquise 5 jogadores REAIS atualizados que se encaixem nesse briefing
       };
       state.briefings.unshift(b);
       document.getElementById("briefingForm").reset();
-      document.getElementById("brFormation").value = "3-5-2 / 5-4-1";
+      document.getElementById("brFormation").value = "4-2-3-1 / 4-3-3";
       document.getElementById("brDeal").value = "Empréstimo ou Livre";
-      document.getElementById("brMaxFee").value = 4000000;
-      document.getElementById("brMaxSalary").value = 150000;
-      document.getElementById("brAge").value = "20–27 anos";
+      document.getElementById("brMaxFee").value = 10000000;
+      document.getElementById("brMaxSalary").value = 500000;
+      document.getElementById("brAge").value = "19–27 anos";
       saveState();
       updateHeader();
       renderBriefings();

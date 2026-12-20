@@ -274,7 +274,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, "127.0.0.1", () => {
   const cfg = getConfig();
   console.log("===============================================================");
-  console.log("  EQUIPE SCOUT — GRÊMIO NOVORIZONTINO SAF 2027");
+  console.log("  EQUIPE SCOUT — SÃO PAULO FUTEBOL CLUBE 2027 (FIDC)");
   console.log(`  Dashboard online em: http://localhost:${PORT}`);
   console.log(`  Modelo Gemini: ${cfg.model} (google_search: ${cfg.useSearch ? "ATIVO" : "DESATIVADO / econômico"})`);
   console.log(`  Transfermarkt API: ${cfg.tmApiUrl}`);
